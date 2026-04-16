@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>⚡ ULTIMATE REALITY RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════ VARIABLES ═══════════════════════════ */
+:root{
+  --bg:#06080F;--surface:#0A0D17;--card:#0F1320;--card2:#131826;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#DDE2F0;--muted:#4A5270;--muted2:#6B7490;
+  --accent:#00F0FF;--accent2:#0090FF;
+  --gold:#FFD700;--gold2:#FFA500;
+  --green:#00FF88;--red:#FF2D55;--purple:#BF5FFF;--orange:#FF6B00;
+  --warrior:#FF3344;--scholar:#3399FF;--hustler:#FFD700;
+  --theme-primary:var(--accent);
+  --xp-color:#00F0FF;
+}
+.theme-neon{--bg:#050010;--surface:#0A0020;--card:#100030;--accent:#FF00FF;--accent2:#00FF00;--xp-color:#FF00FF}
+.theme-cyber{--bg:#000A08;--surface:#000F0C;--card:#001510;--accent:#00FF88;--accent2:#00CC66;--xp-color:#00FF88}
+.theme-calm{--bg:#0A0C10;--surface:#10131A;--card:#161B26;--accent:#6B9FFF;--accent2:#4477DD;--xp-color:#6B9FFF}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow:hidden}
+
+/* ═══════════════════════════ SCROLLBAR ═══════════════════════════ */
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+
+/* ═══════════════════════════ SCREENS ═══════════════════════════ */
+.screen{display:none;height:100vh;overflow-y:auto;flex-direction:column;position:relative}
+.screen.active{display:flex}
+
+/* ═══════════════════════════ ONBOARDING ═══════════════════════════ */
+#s-onboard{
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,240,255,0.12) 0%,transparent 60%),
+             radial-gradient(ellipse 60% 40% at 80% 80%,rgba(191,95,255,0.1) 0%,transparent 50%),var(--bg);
+  align-items:center;justify-content:center;padding:24px;
+}
+.ob-wrap{max-width:440px;width:100%;text-align:center}
+.ob-logo{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.4em;color:var(--accent);margin-bottom:24px;opacity:.7;text-transform:uppercase}
+.ob-title{font-family:'Exo 2',sans-serif;font-size:clamp(30px,7vw,52px);font-weight:900;line-height:1;letter-spacing:-.02em;margin-bottom:6px}
+.ob-title span{background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ob-sub{font-size:14px;color:var(--muted2);margin-bottom:36px;line-height:1.5}
+.class-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.cls-btn{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px 10px;cursor:pointer;transition:all .2s;text-align:center}
+.cls-btn .ci{font-size:30px;margin-bottom:8px}
+.cls-btn .cn{font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em}
+.cls-btn .cs{font-size:11px;color:var(--muted2);margin-top:3px}
+.cls-btn.sel-warrior{border-color:var(--warrior);background:rgba(255,51,68,.08);box-shadow:0 0 20px rgba(255,51,68,.15)}
+.cls-btn.sel-scholar{border-color:var(--scholar);background:rgba(51,153,255,.08);box-shadow:0 0 20px rgba(51,153,255,.15)}
+.cls-btn.sel-hustler{border-color:var(--hustler);background:rgba(255,215,0,.08);box-shadow:0 0 20px rgba(255,215,0,.15)}
+.ob-input{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15px;outline:none;transition:border-color .2s;margin-bottom:14px}
+.ob-input:focus{border-color:var(--accent)}
+.ob-input::placeholder{color:var(--muted)}
+.btn-start{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:16px;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:800;letter-spacing:.08em;color:#000;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,240,255,.3)}
+.btn-start::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .4s}
+.btn-start:hover::after{transform:translateX(100%)}
+
+/* ═══════════════════════════ HEADER ═══════════════════════════ */
+.top-bar{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:rgba(6,8,15,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;flex-shrink:0
+}
+.tb-logo{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--accent);flex-shrink:0}
+.tb-spacer{flex:1}
+.tb-xp{display:flex;align-items:center;gap:5px;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.15);border-radius:20px;padding:4px 10px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent);font-weight:700}
+.tb-coins{display:flex;align-items:center;gap:5px;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.15);border-radius:20px;padding:4px 10px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--gold);font-weight:700}
+.tb-streak{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--orange)}
+
+/* ═══════════════════════════ NAV ═══════════════════════════ */
+.bot-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(6,8,15,.97);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);z-index:100;
+  padding:6px 0 max(6px,env(safe-area-inset-bottom));
+}
+.bot-nav.visible{display:flex}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;background:none;border:none;color:var(--muted);transition:color .2s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn .ni{font-size:19px;line-height:1}
+.nav-btn .nl{font-size:8px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+
+/* ═══════════════════════════ CONTENT WRAPPER ═══════════════════════════ */
+.content{padding:14px 14px 100px;flex:1}
+
+/* ═══════════════════════════ CARDS ═══════════════════════════ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-t{font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.section-a{font-size:12px;color:var(--accent);cursor:pointer;background:none;border:none;padding:0;font-family:'Rajdhani',sans-serif;font-weight:600}
+
+/* ═══════════════════════════ HERO BANNER ═══════════════════════════ */
+.hero-banner{
+  background:linear-gradient(135deg,rgba(0,240,255,.06),rgba(191,95,255,.04));
+  border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden
+}
+.hb-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,240,255,.08),transparent);top:-60px;right:-40px;pointer-events:none}
+.hb-class{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.15);border-radius:20px;padding:3px 10px}
+.hb-name{font-family:'Exo 2',sans-serif;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:4px}
+.hb-vision{font-size:12px;color:var(--muted2);font-style:italic;margin-bottom:14px;line-height:1.5}
+.hb-level-row{display:flex;align-items:center;gap:14px}
+.hb-lvl{font-family:'Share Tech Mono',monospace;font-size:36px;font-weight:700;color:var(--gold);line-height:1;flex-shrink:0}
+.hb-lv-info{flex:1}
+.hb-lv-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+.xp-bar{height:7px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.xp-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--purple));transition:width .6s ease;position:relative}
+.xp-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4));animation:xpShine 2s ease-in-out infinite}
+@keyframes xpShine{0%,100%{opacity:0}50%{opacity:1}}
+.xp-text{font-size:11px;color:var(--muted);margin-top:4px;font-family:'Share Tech Mono',monospace}
+
+/* ═══════════════════════════ STAT BOXES ═══════════════════════════ */
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
+.sbox-v{font-family:'Share Tech Mono',monospace;font-size:18px;font-weight:700;line-height:1}
+.sbox-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+/* ═══════════════════════════ HABITS ═══════════════════════════ */
+.habit-item{
+  display:flex;align-items:center;gap:12px;background:var(--card2);
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;
+  margin-bottom:8px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden
+}
+.habit-item.done{border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.03)}
+.habit-item.done::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);border-radius:2px 0 0 2px}
+.hi-emoji{font-size:22px;flex-shrink:0}
+.hi-info{flex:1}
+.hi-name{font-size:15px;font-weight:600}
+.hi-meta{display:flex;align-items:center;gap:8px;margin-top:3px}
+.hi-cat{font-size:10px;color:var(--muted2);letter-spacing:.05em}
+.hi-streak{font-size:11px;color:var(--orange);font-weight:700}
+.hi-xp{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--gold);background:rgba(255,215,0,.08);border-radius:6px;padding:2px 7px;flex-shrink:0}
+.hi-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;flex-shrink:0}
+.habit-item.done .hi-check{background:var(--green);border-color:var(--green);color:#000}
+
+/* ═══════════════════════════ BOSS FIGHT ═══════════════════════════ */
+.boss-arena{
+  background:linear-gradient(135deg,rgba(255,45,85,.06),rgba(191,95,255,.04));
+  border:1px solid rgba(255,45,85,.2);border-radius:18px;padding:20px;margin-bottom:14px;
+  position:relative;overflow:hidden
+}
+.ba-bg{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF2D55' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.boss-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative}
+.boss-icon-wrap{font-size:50px;line-height:1;filter:drop-shadow(0 0 12px rgba(255,45,85,.4));animation:bossFloat 3s ease-in-out infinite}
+@keyframes bossFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.boss-info{flex:1}
+.boss-name{font-family:'Exo 2',sans-serif;font-size:18px;font-weight:800;color:var(--red)}
+.boss-sub{font-size:12px;color:var(--muted2);margin-top:2px}
+.hp-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.hp-label span:first-child{color:var(--red);font-weight:700}
+.hp-label span:last-child{font-family:'Share Tech Mono',monospace;font-size:11px}
+.hp-bar{height:14px;background:rgba(255,255,255,.06);border-radius:7px;overflow:hidden;margin-bottom:14px}
+.hp-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--red),var(--orange));transition:width .8s ease;position:relative}
+.hp-fill::after{content:'';position:absolute;top:2px;left:4px;right:4px;height:3px;background:rgba(255,255,255,.25);border-radius:2px}
+.boss-atk-btn{
+  width:100%;background:linear-gradient(135deg,var(--red),#CC0022);border:none;border-radius:12px;
+  padding:14px;font-family:'Exo 2',sans-serif;font-size:14px;font-weight:800;letter-spacing:.08em;
+  color:#fff;cursor:pointer;transition:all .2s;position:relative;overflow:hidden
+}
+.boss-atk-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,45,85,.4)}
+.boss-atk-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.boss-reward{display:flex;gap:8px;margin-top:10px}
+.boss-rew-pill{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;font-size:11px;color:var(--muted2)}
+.boss-rew-pill strong{display:block;font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--gold)}
+
+/* ═══════════════════════════ QUEST SYSTEM ═══════════════════════════ */
+.quest-item{
+  background:var(--card2);border:1px solid var(--border);border-radius:12px;
+  padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s
+}
+.quest-item.done{opacity:.5;border-color:rgba(0,255,136,.2)}
+.qi-icon{font-size:20px;flex-shrink:0}
+.qi-info{flex:1}
+.qi-name{font-size:14px;font-weight:600}
+.qi-meta{font-size:11px;color:var(--muted2);margin-top:2px}
+.qi-xp{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--accent);background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.12);border-radius:6px;padding:3px 8px;flex-shrink:0}
+
+/* ═══════════════════════════ FOCUS / POMODORO ═══════════════════════════ */
+.focus-wrap{text-align:center;padding:20px 16px}
+.focus-timer{font-family:'Share Tech Mono',monospace;font-size:72px;font-weight:700;color:var(--accent);line-height:1;margin:20px 0;letter-spacing:.04em;text-shadow:0 0 40px rgba(0,240,255,.3)}
+.focus-timer.running{animation:timerPulse 1s ease-in-out infinite}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.7}}
+.focus-mode-btns{display:flex;gap:8px;justify-content:center;margin-bottom:20px}
+.fmb{background:var(--card2);border:1.5px solid var(--border);border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--muted2)}
+.fmb.active{border-color:var(--accent);color:var(--accent);background:rgba(0,240,255,.08)}
+.focus-ctrl{display:flex;gap:10px;justify-content:center}
+.fc-btn{background:var(--card);border:1px solid var(--border2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all .2s}
+.fc-btn:hover{border-color:var(--accent);transform:scale(1.05)}
+.fc-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#000;font-size:26px}
+.focus-session-info{display:flex;gap:12px;margin-top:20px;justify-content:center}
+.fsi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 16px;text-align:center}
+.fsi-v{font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--accent)}
+.fsi-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* ═══════════════════════════ MOOD ═══════════════════════════ */
+.mood-row{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.mood-btn{font-size:30px;cursor:pointer;transition:all .2s;filter:grayscale(.7);opacity:.6;padding:6px}
+.mood-btn:hover,.mood-btn.selected{filter:grayscale(0);opacity:1;transform:scale(1.2)}
+.mood-insight{background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.1);border-radius:12px;padding:14px;margin-top:12px;font-size:13px;color:var(--muted2);line-height:1.6}
+.mood-insight strong{color:var(--text);display:block;margin-bottom:4px}
+
+/* ═══════════════════════════ SKILL TREE ═══════════════════════════ */
+.skill-tree-wrap{overflow-x:auto;padding-bottom:8px}
+.skill-branch{margin-bottom:14px}
+.sb-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.skills-row{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.skills-row::-webkit-scrollbar{display:none}
+.skill-node{
+  flex-shrink:0;width:90px;background:var(--card2);border:1.5px solid var(--border);
+  border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s
+}
+.skill-node.unlocked{border-color:rgba(0,240,255,.3);background:rgba(0,240,255,.05)}
+.skill-node.maxed{border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.05)}
+.skill-node.locked{opacity:.35}
+.sn-icon{font-size:24px;margin-bottom:6px}
+.sn-name{font-size:10px;font-weight:600;line-height:1.3;margin-bottom:4px}
+.sn-level{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--accent)}
+.sn-dots{display:flex;gap:2px;justify-content:center;margin-top:4px}
+.sn-dot{width:7px;height:7px;border-radius:50%;background:var(--border2)}
+.sn-dot.filled{background:var(--accent)}
+
+/* ═══════════════════════════ ANALYTICS ═══════════════════════════ */
+.heatmap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.hm-day{aspect-ratio:1;border-radius:3px;cursor:pointer;transition:transform .15s}
+.hm-day:hover{transform:scale(1.15)}
+.hm-0{background:rgba(255,255,255,.04)}
+.hm-1{background:rgba(0,240,255,.2)}
+.hm-2{background:rgba(0,240,255,.4)}
+.hm-3{background:rgba(0,240,255,.7)}
+.hm-4{background:var(--accent)}
+.hm-today{outline:2px solid var(--gold);outline-offset:1px}
+.chart-bar-wrap{display:flex;align-items:flex-end;gap:5px;height:80px}
+.chart-bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent),rgba(0,240,255,.3));transition:height .5s ease;position:relative;cursor:pointer;min-height:4px}
+.chart-bar:hover::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--accent);white-space:nowrap;font-family:'Share Tech Mono',monospace}
+.chart-labels{display:flex;gap:5px;margin-top:4px}
+.chart-label{flex:1;text-align:center;font-size:9px;color:var(--muted)}
+.lifetime-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.lt-v{font-family:'Share Tech Mono',monospace;font-size:22px;font-weight:700;color:var(--accent)}
+.lt-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* ═══════════════════════════ ACHIEVEMENTS ═══════════════════════════ */
+.ach-filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.ach-filter-row::-webkit-scrollbar{display:none}
+.af-pill{white-space:nowrap;background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;flex-shrink:0}
+.af-pill.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ach-card{background:var(--card2);border:1.5px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;transition:all .2s;position:relative;overflow:hidden}
+.ach-card.unlocked::before{content:'';position:absolute;inset:0;opacity:.5}
+.ach-card.c-common.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(100,200,100,.15),transparent)}
+.ach-card.c-uncommon.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(51,153,255,.15),transparent)}
+.ach-card.c-rare.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(191,95,255,.15),transparent)}
+.ach-card.c-epic.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(255,140,0,.15),transparent)}
+.ach-card.c-legendary.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.2),transparent)}
+.ach-card.c-secret.unlocked::before{background:radial-gradient(circle at 50% 0%,rgba(255,45,85,.2),transparent)}
+.ach-card.locked{opacity:.3;filter:grayscale(.8)}
+.ach-card.c-common.unlocked{border-color:rgba(100,200,100,.4)}
+.ach-card.c-uncommon.unlocked{border-color:rgba(51,153,255,.4)}
+.ach-card.c-rare.unlocked{border-color:rgba(191,95,255,.4)}
+.ach-card.c-epic.unlocked{border-color:rgba(255,140,0,.4)}
+.ach-card.c-legendary.unlocked{border-color:rgba(255,215,0,.5);box-shadow:0 0 15px rgba(255,215,0,.1)}
+.ach-card.c-secret.unlocked{border-color:rgba(255,45,85,.5);box-shadow:0 0 15px rgba(255,45,85,.1)}
+.ac-icon{font-size:26px;margin-bottom:6px;display:block}
+.ac-name{font-size:10px;font-weight:700;line-height:1.3;margin-bottom:3px}
+.ac-rar{font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.rar-common{color:#64C864}.rar-uncommon{color:#3399FF}.rar-rare{color:#BF5FFF}.rar-epic{color:#FF8C00}.rar-legendary{color:#FFD700}.rar-secret{color:#FF2D55}
+
+/* ═══════════════════════════ SHOP ═══════════════════════════ */
+.shop-bal{
+  background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,145,0,.04));
+  border:1px solid rgba(255,215,0,.2);border-radius:14px;padding:14px 18px;
+  display:flex;align-items:center;gap:14px;margin-bottom:16px
+}
+.shop-bal-icon{font-size:34px}
+.shop-bal-val{font-family:'Share Tech Mono',monospace;font-size:32px;font-weight:700;color:var(--gold)}
+.shop-bal-lbl{font-size:11px;color:var(--muted)}
+.shop-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none}
+.shop-tabs::-webkit-scrollbar{display:none}
+.stab{white-space:nowrap;background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;flex-shrink:0}
+.stab.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.shop-item-card{
+  background:var(--card2);border:1px solid var(--border);border-radius:12px;
+  padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s
+}
+.shop-item-card:hover{border-color:rgba(255,215,0,.2)}
+.sic-icon{font-size:28px;flex-shrink:0}
+.sic-info{flex:1}
+.sic-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.sic-desc{font-size:11px;color:var(--muted2)}
+.sic-cost{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.sic-price{font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--gold);font-weight:700}
+.sic-owned{font-size:11px;color:var(--green)}
+.btn-buy{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.25);border-radius:8px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--gold);cursor:pointer;transition:all .2s}
+.btn-buy:hover{background:rgba(255,215,0,.2)}
+.btn-buy:disabled{opacity:.4;cursor:not-allowed}
+
+/* ═══════════════════════════ SOCIAL ═══════════════════════════ */
+.leaderboard-row{
+  display:flex;align-items:center;gap:12px;background:var(--card2);
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px
+}
+.lb-rank{font-family:'Share Tech Mono',monospace;font-size:16px;font-weight:700;width:26px;text-align:center;flex-shrink:0}
+.lb-rank.r1{color:var(--gold)}.lb-rank.r2{color:#C0C0C0}.lb-rank.r3{color:#CD7F32}
+.lb-avatar{font-size:28px;flex-shrink:0}
+.lb-info{flex:1}
+.lb-name{font-size:14px;font-weight:600}
+.lb-class{font-size:11px;color:var(--muted2)}
+.lb-xp{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--accent);font-weight:700}
+.weekly-challenge{
+  background:linear-gradient(135deg,rgba(191,95,255,.08),rgba(0,240,255,.04));
+  border:1px solid rgba(191,95,255,.25);border-radius:14px;padding:16px;margin-bottom:12px
+}
+.wc-title{font-family:'Exo 2',sans-serif;font-size:14px;font-weight:700;color:var(--purple);margin-bottom:4px}
+.wc-desc{font-size:13px;color:var(--muted2);margin-bottom:12px;line-height:1.5}
+.wc-prog{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.wc-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--accent));border-radius:3px;transition:width .5s ease}
+
+/* ═══════════════════════════ DAILY ROUTINE ═══════════════════════════ */
+.routine-phase{margin-bottom:14px}
+.rp-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 12px;background:rgba(255,255,255,.03);border-radius:10px;border-left:3px solid var(--accent)}
+.rp-icon{font-size:18px}
+.rp-name{font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rp-time{font-size:11px;color:var(--muted2);margin-left:auto;font-family:'Share Tech Mono',monospace}
+.routine-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--card2);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:all .2s
+}
+.routine-item.ri-done{border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.03)}
+.ri-time{font-size:10px;color:var(--muted);font-family:'Share Tech Mono',monospace;width:50px;flex-shrink:0}
+.ri-emoji{font-size:18px;flex-shrink:0}
+.ri-name{flex:1;font-size:13px;font-weight:500}
+.ri-check{font-size:16px;color:var(--green)}
+
+/* ═══════════════════════════ TIMELINE ═══════════════════════════ */
+.timeline-item{display:flex;gap:12px;margin-bottom:14px}
+.tl-line{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex-shrink:0;box-shadow:0 0 8px var(--accent)}
+.tl-connector{flex:1;width:2px;background:rgba(0,240,255,.15);margin-top:4px}
+.tl-content{flex:1;padding-bottom:14px}
+.tl-date{font-size:10px;color:var(--muted);font-family:'Share Tech Mono',monospace;margin-bottom:4px}
+.tl-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.tl-desc{font-size:12px;color:var(--muted2);line-height:1.5}
+
+/* ═══════════════════════════ AI COACH ═══════════════════════════ */
+.coach-msg{
+  background:linear-gradient(135deg,rgba(0,240,255,.05),rgba(0,144,255,.03));
+  border:1px solid rgba(0,240,255,.15);border-radius:14px;padding:16px;margin-bottom:12px
+}
+.cm-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cm-avatar{font-size:28px}
+.cm-name{font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;color:var(--accent)}
+.cm-text{font-size:13px;color:var(--muted2);line-height:1.65}
+.cm-text strong{color:var(--text)}
+
+/* ═══════════════════════════ XP POP ═══════════════════════════ */
+.xp-pop{
+  position:fixed;pointer-events:none;font-family:'Share Tech Mono',monospace;
+  font-size:18px;font-weight:700;color:var(--accent);z-index:999;
+  animation:xpPop .9s ease forwards;text-shadow:0 0 15px var(--accent)
+}
+@keyframes xpPop{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+.coin-pop{color:var(--gold);text-shadow:0 0 15px var(--gold)}
+.level-up-splash{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:998;flex-direction:column;text-align:center
+}
+.level-up-splash.show{display:flex}
+.lus-title{font-family:'Exo 2',sans-serif;font-size:48px;font-weight:900;color:var(--gold);margin-bottom:10px;animation:levelPulse .6s ease infinite alternate;letter-spacing:-.02em}
+@keyframes levelPulse{from{text-shadow:0 0 20px var(--gold)}to{text-shadow:0 0 60px var(--gold),0 0 80px var(--orange)}}
+.lus-sub{font-size:20px;color:var(--text);margin-bottom:30px}
+.lus-close{background:var(--gold);border:none;border-radius:10px;padding:12px 28px;font-family:'Exo 2',sans-serif;font-size:15px;font-weight:700;color:#000;cursor:pointer}
+
+/* ═══════════════════════════ STREAK FIRE ═══════════════════════════ */
+.fire-wrap{display:inline-block;animation:fireWiggle .3s ease infinite alternate}
+@keyframes fireWiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* ═══════════════════════════ TOAST ═══════════════════════════ */
+.toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--card2);border:1px solid var(--border2);border-radius:10px;
+  padding:10px 18px;font-size:13px;font-weight:600;z-index:997;
+  transition:transform .3s ease;pointer-events:none;white-space:nowrap;max-width:90vw
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════════════════ MODAL ═══════════════════════════ */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);z-index:200;align-items:flex-end;justify-content:center}
+.modal-ov.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:20px 20px 0 0;padding:22px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;animation:modalSlide .3s ease}
+@keyframes modalSlide{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin:0 auto 18px}
+.modal-title{font-family:'Exo 2',sans-serif;font-size:16px;font-weight:800;margin-bottom:18px;letter-spacing:.04em}
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:7px;display:block}
+.form-input,.form-select{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.form-input:focus,.form-select:focus{border-color:var(--accent)}
+.form-select{-webkit-appearance:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-btns{display:flex;gap:8px;margin-top:16px}
+.btn-cancel{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--muted2);font-size:14px;font-weight:600;cursor:pointer}
+.btn-ok{flex:2;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;padding:12px;color:#000;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.emoji-picker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ep-btn{font-size:22px;padding:5px;cursor:pointer;border-radius:6px;border:1.5px solid transparent;transition:all .15s;background:none}
+.ep-btn:hover,.ep-btn.sel{border-color:var(--accent);background:rgba(0,240,255,.08)}
+
+/* ═══════════════════════════ AVATAR ═══════════════════════════ */
+.avatar-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;margin:0 auto 10px}
+.avatar-base{font-size:44px;z-index:2;position:relative}
+.avatar-aura{position:absolute;inset:-8px;border-radius:50%;border:2px solid;animation:auraRotate 4s linear infinite;z-index:1}
+@keyframes auraRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.aura-0{border-color:transparent}
+.aura-1{border-color:rgba(0,240,255,.4);box-shadow:0 0 15px rgba(0,240,255,.2)}
+.aura-2{border-color:rgba(191,95,255,.5);box-shadow:0 0 20px rgba(191,95,255,.3)}
+.aura-3{border-color:rgba(255,215,0,.6);box-shadow:0 0 25px rgba(255,215,0,.3)}
+
+/* ═══════════════════════════ HABIT CHAIN ═══════════════════════════ */
+.chain-indicator{display:inline-flex;align-items:center;gap:4px;background:rgba(255,145,0,.1);border:1px solid rgba(255,145,0,.2);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--orange);font-weight:700;margin-bottom:8px}
+
+/* ═══════════════════════════ MISC ═══════════════════════════ */
+.badge-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.04em}
+.fade-in{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.no-data{text-align:center;padding:40px 20px;color:var(--muted)}
+.no-data .nd-icon{font-size:40px;margin-bottom:12px}
+.lv-bar-section{margin-bottom:12px}
+.progress-ring-wrap{display:flex;justify-content:center;margin:10px 0}
+.energy-bar{height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.07);margin-top:6px}
+.energy-fill{height:100%;background:linear-gradient(90deg,#00FF88,#FFD700,#FF6B00);border-radius:5px;transition:width .5s}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.section-icon{font-size:15px;margin-right:4px}
+.combo-badge{background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:800;animation:comboPulse .5s ease infinite alternate}
+@keyframes comboPulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* ── INVENTORY ── */
+.inv-item{
+  background:var(--card2);border:1.5px solid var(--border);border-radius:14px;
+  padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px
+}
+.inv-item.inv-active{border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.04)}
+.inv-item.inv-inactive{opacity:.65}
+.inv-icon{font-size:28px;flex-shrink:0}
+.inv-info{flex:1}
+.inv-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.inv-desc{font-size:11px;color:var(--muted2);margin-bottom:6px}
+.inv-status{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:10px;text-transform:uppercase}
+.inv-status.active-badge{background:rgba(0,255,136,.15);color:var(--green)}
+.inv-status.inactive-badge{background:rgba(255,255,255,.06);color:var(--muted2)}
+.inv-toggle{border:none;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Exo 2',sans-serif;letter-spacing:.04em;flex-shrink:0}
+.inv-toggle.activate{background:var(--green);color:#000}
+.inv-toggle.activate:hover{box-shadow:0 4px 20px rgba(0,255,136,.3)}
+.inv-toggle.deactivate{background:rgba(255,45,85,.15);border:1px solid rgba(255,45,85,.25);color:var(--red)}
+.inv-toggle.deactivate:hover{background:rgba(255,45,85,.25)}
+.inv-empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.inv-empty .nd-icon{font-size:40px;margin-bottom:12px}
+.inv-category-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;font-weight:700}
+.inv-type-badge{font-size:9px;color:var(--accent);background:rgba(0,240,255,.08);border:1px solid rgba(0,240,255,.15);border-radius:6px;padding:1px 7px;letter-spacing:.05em;text-transform:uppercase;margin-left:6px}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ ONBOARDING ════════════════════════════════ -->
+<div id="s-onboard" class="screen active">
+  <div class="ob-wrap">
+    <div class="ob-logo">⚡ Ultimate Reality RPG</div>
+    <div class="ob-title">YOUR LIFE<br><span>IS THE GAME</span></div>
+    <div class="ob-sub">Turn every habit, every task, every day into a progression system. Level up your real life.</div>
+    <div class="class-row">
+      <div class="cls-btn" id="cls-warrior" onclick="selectClass('warrior')">
+        <div class="ci">🛡️</div><div class="cn">WARRIOR</div><div class="cs">Fitness & Body</div>
+      </div>
+      <div class="cls-btn" id="cls-scholar" onclick="selectClass('scholar')">
+        <div class="ci">📚</div><div class="cn">SCHOLAR</div><div class="cs">Mind & Study</div>
+      </div>
+      <div class="cls-btn" id="cls-hustler" onclick="selectClass('hustler')">
+        <div class="ci">💰</div><div class="cn">HUSTLER</div><div class="cs">Grind & Earn</div>
+      </div>
+    </div>
+    <input class="ob-input" id="ob-name" type="text" placeholder="Your name, player" maxlength="24">
+    <textarea class="ob-input" id="ob-vision" rows="2" placeholder="Your life vision... (e.g. Financial freedom, discipline, academic excellence)" style="resize:none"></textarea>
+    <button class="btn-start" onclick="initGame()">⚡ BEGIN MY JOURNEY</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ MAIN APP SCREENS ════════════════════════════════ -->
+
+<!-- DASHBOARD -->
+<div id="s-dashboard" class="screen">
+  <div class="top-bar">
+    <div class="tb-logo">⚡ RPG</div>
+    <div class="tb-spacer"></div>
+    <div class="tb-streak" id="tb-streak">🔥 0</div>
+    <div class="tb-xp">⚡ <span id="tb-xp-val">0</span></div>
+    <div class="tb-coins">🪙 <span id="tb-coins-val">0</span></div>
+  </div>
+  <div class="content fade-in">
+    <!-- Hero -->
+    <div class="hero-banner">
+      <div class="hb-glow"></div>
+      <div class="hb-class" id="hb-class">🛡️ Warrior</div>
+      <div class="hb-name" id="hb-name">Player</div>
+      <div class="hb-vision" id="hb-vision">"Your vision"</div>
+      <div class="hb-level-row">
+        <div class="hb-lvl" id="hb-lvl">1</div>
+        <div class="hb-lv-info">
+          <div class="hb-lv-label">Level · <span id="hb-lv-title">Novice</span></div>
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+          <div class="xp-text"><span id="xp-cur">0</span> / <span id="xp-max">200</span> XP to next level</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stat3">
+      <div class="sbox"><div class="sbox-v" style="color:var(--purple)" id="stat-disc">0%</div><div class="sbox-l">🧠 Discipline</div></div>
+      <div class="sbox"><div class="sbox-v" style="color:var(--accent)" id="stat-focus">0%</div><div class="sbox-l">🎯 Focus</div></div>
+      <div class="sbox"><div class="sbox-v" style="color:var(--green)" id="stat-cons">0%</div><div class="sbox-l">🔁 Consistency</div></div>
+    </div>
+
+    <!-- Energy -->
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;font-weight:600">⚡ ENERGY</span>
+        <span style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--green)" id="energy-val">100/100</span>
+      </div>
+      <div class="energy-bar"><div class="energy-fill" id="energy-fill" style="width:100%"></div></div>
+    </div>
+
+    <!-- Mood -->
+    <div class="card">
+      <div class="section-hd"><div class="section-t">😊 TODAY'S MOOD</div></div>
+      <div class="mood-row" id="mood-row">
+        <span class="mood-btn" data-mood="5" onclick="setMood(5,this)" title="On fire">🔥</span>
+        <span class="mood-btn" data-mood="4" onclick="setMood(4,this)" title="Happy">😄</span>
+        <span class="mood-btn" data-mood="3" onclick="setMood(3,this)" title="Neutral">😐</span>
+        <span class="mood-btn" data-mood="2" onclick="setMood(2,this)" title="Sad">😔</span>
+        <span class="mood-btn" data-mood="1" onclick="setMood(1,this)" title="Exhausted">😴</span>
+      </div>
+      <div class="mood-insight" id="mood-insight" style="display:none"></div>
+    </div>
+
+    <!-- Daily Quests -->
+    <div class="section-hd" style="margin-top:14px">
+      <div class="section-t">⚔️ DAILY QUESTS</div>
+      <button class="section-a" onclick="generateQuests()">🎲 Regenerate</button>
+    </div>
+    <div id="quest-list"></div>
+
+    <!-- Habits -->
+    <div class="section-hd" style="margin-top:14px">
+      <div class="section-t">🔥 HABITS <span id="habit-done-label" style="color:var(--muted);font-size:11px"></span></div>
+      <button class="section-a" onclick="openAddHabit()">+ Add</button>
+    </div>
+    <div id="habit-combo" style="display:none" class="chain-indicator">🔗 COMBO ACTIVE · <span id="combo-count">0</span>x Multiplier!</div>
+    <div id="habit-list"></div>
+
+    <!-- Active Boss -->
+    <div id="dash-boss-section"></div>
+  </div>
+</div>
+
+<!-- ROUTINES -->
+<div id="s-routine" class="screen">
+  <div class="top-bar"><div class="tb-logo">📅 ROUTINE</div></div>
+  <div class="content fade-in" id="routine-content"></div>
+</div>
+
+<!-- FOCUS -->
+<div id="s-focus" class="screen">
+  <div class="top-bar"><div class="tb-logo">⏱️ FOCUS MODE</div></div>
+  <div class="content fade-in">
+    <div class="focus-wrap">
+      <div class="focus-mode-btns">
+        <button class="fmb active" onclick="setFocusMode(25,this)">25 min</button>
+        <button class="fmb" onclick="setFocusMode(50,this)">50 min</button>
+        <button class="fmb" onclick="setFocusMode(90,this)">90 min</button>
+      </div>
+      <div class="focus-timer" id="focus-timer">25:00</div>
+      <div style="margin-bottom:16px;font-size:13px;color:var(--muted2)" id="focus-label">Ready to enter focus mode</div>
+      <div class="focus-ctrl">
+        <div class="fc-btn" onclick="resetFocus()" title="Reset">↩️</div>
+        <div class="fc-btn primary" id="focus-play-btn" onclick="toggleFocus()">▶</div>
+        <div class="fc-btn" onclick="skipFocus()" title="Skip">⏭</div>
+      </div>
+      <div class="focus-session-info">
+        <div class="fsi"><div class="fsi-v" id="focus-sessions">0</div><div class="fsi-l">Sessions</div></div>
+        <div class="fsi"><div class="fsi-v" id="focus-streak">0</div><div class="fsi-l">Streak</div></div>
+        <div class="fsi"><div class="fsi-v" id="focus-xp-earned">0</div><div class="fsi-l">XP Earned</div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="card">
+      <div class="section-hd"><div class="section-t">🧠 AI COACH</div></div>
+      <div id="focus-coach-msg" class="coach-msg">
+        <div class="cm-header"><div class="cm-avatar">🤖</div><div class="cm-name">COACH AI</div></div>
+        <div class="cm-text" id="focus-coach-text">Start your first focus session to receive personalized coaching.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOSS FIGHTS -->
+<div id="s-boss" class="screen">
+  <div class="top-bar"><div class="tb-logo">⚔️ BOSS FIGHTS</div></div>
+  <div class="content fade-in" id="boss-screen-content"></div>
+</div>
+
+<!-- SKILL TREE -->
+<div id="s-skills" class="screen">
+  <div class="top-bar">
+    <div class="tb-logo">🧭 SKILL TREE</div>
+    <div class="tb-spacer"></div>
+    <div style="font-size:12px;color:var(--accent);font-family:'Share Tech Mono',monospace">SP: <span id="skill-points-display">0</span></div>
+  </div>
+  <div class="content fade-in" id="skill-tree-content"></div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="s-analytics" class="screen">
+  <div class="top-bar"><div class="tb-logo">📊 ANALYTICS</div></div>
+  <div class="content fade-in" id="analytics-content"></div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="s-achievements" class="screen">
+  <div class="top-bar">
+    <div class="tb-logo">🏆 ACHIEVEMENTS</div>
+    <div class="tb-spacer"></div>
+    <div style="font-size:12px;color:var(--muted2)"><span id="ach-count">0</span>/<span id="ach-total">0</span></div>
+  </div>
+  <div class="content fade-in">
+    <div class="ach-filter-row" id="ach-filter-row"></div>
+    <div class="ach-grid" id="ach-grid"></div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div id="s-shop" class="screen">
+  <div class="top-bar"><div class="tb-logo">🏪 COIN SHOP</div></div>
+  <div class="content fade-in">
+    <div class="shop-bal">
+      <div class="shop-bal-icon">🪙</div>
+      <div>
+        <div class="shop-bal-val" id="shop-coins-val">0</div>
+        <div class="shop-bal-lbl">Available Coins</div>
+      </div>
+    </div>
+    <div class="shop-tabs" id="shop-tabs"></div>
+    <div id="shop-items"></div>
+  </div>
+</div>
+
+<!-- SOCIAL -->
+<div id="s-social" class="screen">
+  <div class="top-bar"><div class="tb-logo">🌍 SOCIAL</div></div>
+  <div class="content fade-in" id="social-content"></div>
+</div>
+
+<!-- TIMELINE -->
+<div id="s-timeline" class="screen">
+  <div class="top-bar"><div class="tb-logo">📈 LIFE TIMELINE</div></div>
+  <div class="content fade-in" id="timeline-content"></div>
+</div>
+
+<!-- ════════════════════════════════ BOTTOM NAV ════════════════════════════════ -->
+<nav class="bot-nav" id="bot-nav">
+  <button class="nav-btn active" onclick="nav('dashboard',this)"><span class="ni">⚡</span><span class="nl">Base</span></button>
+  <button class="nav-btn" onclick="nav('routine',this)"><span class="ni">📅</span><span class="nl">Routine</span></button>
+  <button class="nav-btn" onclick="nav('focus',this)"><span class="ni">⏱️</span><span class="nl">Focus</span></button>
+  <button class="nav-btn" onclick="nav('boss',this)"><span class="ni">⚔️</span><span class="nl">Boss</span></button>
+  <button class="nav-btn" onclick="nav('skills',this)"><span class="ni">🧭</span><span class="nl">Skills</span></button>
+  <button class="nav-btn" onclick="nav('analytics',this)"><span class="ni">📊</span><span class="nl">Stats</span></button>
+  <button class="nav-btn" onclick="nav('achievements',this)"><span class="ni">🏆</span><span class="nl">Badges</span></button>
+  <button class="nav-btn" onclick="nav('shop',this)"><span class="ni">🏪</span><span class="nl">Shop</span></button>
+  <button class="nav-btn" onclick="nav('social',this)"><span class="ni">🌍</span><span class="nl">Social</span></button>
+  <button class="nav-btn" onclick="nav('timeline',this)"><span class="ni">📈</span><span class="nl">Life</span></button>
+</nav>
+
+<!-- ════════════════════════════════ MODALS ════════════════════════════════ -->
+<div class="modal-ov" id="habit-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔥 NEW HABIT</div>
+    <div class="form-group">
+      <label class="form-label">Choose Emoji</label>
+      <div class="emoji-picker" id="habit-emoji-picker"></div>
+      <input class="form-input" id="h-emoji-custom" type="text" placeholder="Or type emoji..." maxlength="2" style="width:80px">
+    </div>
+    <div class="form-group"><label class="form-label">Habit Name</label><input class="form-input" id="h-name" type="text" placeholder="e.g. Morning Workout"></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="h-cat">
+          <option value="Fitness">🏋️ Fitness</option>
+          <option value="Study">📚 Study</option>
+          <option value="Health">💧 Health</option>
+          <option value="Productivity">📊 Productivity</option>
+          <option value="Mindfulness">🧘 Mindfulness</option>
+          <option value="Lifestyle">🌍 Lifestyle</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Frequency</label>
+        <select class="form-select" id="h-freq">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">XP Reward</label><input class="form-input" id="h-xp" type="number" value="30" min="5" max="200"></div>
+    <div class="form-group"><label class="form-label">Time</label><select class="form-select" id="h-time"><option value="morning">🌄 Morning</option><option value="anytime">☀️ Anytime</option><option value="night">🌙 Night</option></select></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('habit-modal')">Cancel</button>
+      <button class="btn-ok" onclick="addHabit()">ADD HABIT</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="boss-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">💀 SPAWN BOSS</div>
+    <div class="form-group"><label class="form-label">Boss Name / Goal</label><input class="form-input" id="b-name" type="text" placeholder="e.g. Pass final exam"></div>
+    <div class="form-group"><label class="form-label">Boss HP (total tasks needed)</label><input class="form-input" id="b-hp" type="number" value="50" min="5" max="500"></div>
+    <div class="form-group"><label class="form-label">Deadline</label><input class="form-input" id="b-deadline" type="date"></div>
+    <div class="form-group"><label class="form-label">XP Reward on Defeat</label><input class="form-input" id="b-xp" type="number" value="500" min="100"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('boss-modal')">Cancel</button>
+      <button class="btn-ok" onclick="spawnBoss()">⚔️ SPAWN BOSS</button>
+    </div>
+  </div>
+</div>
+
+<!-- XP Pop Container -->
+<div id="pop-container" style="position:fixed;inset:0;pointer-events:none;z-index:999"></div>
+
+<!-- Level Up Splash -->
+<div class="level-up-splash" id="level-up-splash">
+  <div class="lus-title">LEVEL UP!</div>
+  <div class="lus-sub">You are now <span id="lus-level" style="color:var(--gold);font-weight:700"></span></div>
+  <div style="font-size:48px;margin-bottom:20px">🎉</div>
+  <button class="lus-close" onclick="closeLevelUp()">CONTINUE ⚡</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  DATA & STATE
+// ════════════════════════════════════════════════════
+const LEVEL_TITLES = ['Novice','Apprentice','Scout','Adept','Warrior','Expert','Master','Grandmaster','Champion','Overlord','Legend','Mythic','God'];
+const XP_TABLE = [0,200,450,800,1300,2000,3000,4400,6200,8500,11500,15000,20000,27000,36000,50000];
+
+const CLASS_HABITS = {
+  warrior:[
+    {emoji:'🏋️',name:'Morning Workout',cat:'Fitness',xp:50,time:'morning',streak:0,done:false,id:1},
+    {emoji:'🚿',name:'Cold Shower',cat:'Health',xp:20,time:'morning',streak:0,done:false,id:2},
+    {emoji:'🥗',name:'Eat Clean',cat:'Health',xp:20,time:'anytime',streak:0,done:false,id:3},
+    {emoji:'💧',name:'Drink 2L Water',cat:'Health',xp:15,time:'anytime',streak:0,done:false,id:4},
+    {emoji:'😴',name:'Sleep by 11PM',cat:'Lifestyle',xp:30,time:'night',streak:0,done:false,id:5},
+  ],
+  scholar:[
+    {emoji:'📖',name:'Morning Study',cat:'Study',xp:50,time:'morning',streak:0,done:false,id:1},
+    {emoji:'📝',name:'Review Notes',cat:'Study',xp:40,time:'anytime',streak:0,done:false,id:2},
+    {emoji:'🧠',name:'Focus Session',cat:'Productivity',xp:45,time:'anytime',streak:0,done:false,id:3},
+    {emoji:'💧',name:'Stay Hydrated',cat:'Health',xp:15,time:'anytime',streak:0,done:false,id:4},
+    {emoji:'😴',name:'Sleep by 11PM',cat:'Lifestyle',xp:30,time:'night',streak:0,done:false,id:5},
+  ],
+  hustler:[
+    {emoji:'💼',name:'Deep Work Block',cat:'Productivity',xp:60,time:'morning',streak:0,done:false,id:1},
+    {emoji:'📊',name:'Review Goals',cat:'Productivity',xp:25,time:'morning',streak:0,done:false,id:2},
+    {emoji:'💡',name:'Learn New Skill',cat:'Study',xp:40,time:'anytime',streak:0,done:false,id:3},
+    {emoji:'🚫',name:'No Distractions',cat:'Mindfulness',xp:35,time:'anytime',streak:0,done:false,id:4},
+    {emoji:'😴',name:'Sleep by 11PM',cat:'Lifestyle',xp:30,time:'night',streak:0,done:false,id:5},
+  ]
+};
+
+const DAILY_ROUTINE = {
+  morning:{label:'MORNING PHASE',icon:'🌄',time:'5:30 – 8:00 AM',items:[
+    {time:'5:30',emoji:'⏰',name:'Wake Up — No phone, drink water'},
+    {time:'5:40',emoji:'🏋️',name:'Workout — Pushups, squats, cardio'},
+    {time:'6:10',emoji:'🚿',name:'Bath & Get Ready'},
+    {time:'6:30',emoji:'🍳',name:'Breakfast — Heavy energy meal'},
+    {time:'7:00',emoji:'📚',name:'Focus Prep — Review notes, set goals'},
+    {time:'7:40',emoji:'🚶',name:'Move to School / Work'},
+  ]},
+  school:{label:'SCHOOL PHASE',icon:'🏫',time:'8:00 AM – 1:00 PM',items:[
+    {time:'8:00',emoji:'🏫',name:'School / Work — Stay focused'},
+    {time:'—',emoji:'💧',name:'Drink water during breaks'},
+    {time:'—',emoji:'📖',name:'Absorb all information'},
+  ]},
+  afternoon:{label:'AFTERNOON RESET',icon:'🌤',time:'1:00 – 3:00 PM',items:[
+    {time:'1:30',emoji:'🍽️',name:'Lunch — Proper meal, not junk'},
+    {time:'2:00',emoji:'😴',name:'Rest / Nap — Recharge brain'},
+  ]},
+  study:{label:'STUDY BLOCK',icon:'📚',time:'3:00 – 5:00 PM',items:[
+    {time:'3:00',emoji:'📖',name:'Study Block — Homework & revision'},
+    {time:'4:00',emoji:'✏️',name:'Practice questions'},
+    {time:'4:45',emoji:'🔍',name:'Review & summarise'},
+  ]},
+  evening:{label:'EVENING PHASE',icon:'🌆',time:'5:00 – 11:00 PM',items:[
+    {time:'5:30',emoji:'🎮',name:'Free Time — Controlled relaxation'},
+    {time:'6:30',emoji:'🍽️',name:'Dinner — Light but filling'},
+    {time:'7:00',emoji:'🧠',name:'Growth Time — Hobbies & skills'},
+    {time:'9:30',emoji:'🧘',name:'Wind Down — No heavy phone use'},
+    {time:'11:00',emoji:'😴',name:'SLEEP — Full rest, non-negotiable'},
+  ]}
+};
+
+const ALL_ACHIEVEMENTS = [
+  // ── COMMON (25) ──────────────────────────────────────────────────
+  {id:'first_step',      emoji:'👣', name:'First Step',          rarity:'common',    desc:'Complete your very first habit'},
+  {id:'morning_starter', emoji:'☀️', name:'Morning Starter',     rarity:'common',    desc:'Complete a morning habit'},
+  {id:'night_starter',   emoji:'🌙', name:'Night Starter',       rarity:'common',    desc:'Complete a night habit'},
+  {id:'first_check',     emoji:'✔️', name:'First Check',         rarity:'common',    desc:'Tick off your first habit today'},
+  {id:'getting_org',     emoji:'📅', name:'Getting Organized',   rarity:'common',    desc:'Reach a 3-day streak'},
+  {id:'small_win',       emoji:'🔥', name:'Small Win',           rarity:'common',    desc:'Earn your very first XP'},
+  {id:'workout_start',   emoji:'🏋️', name:'Workout Start',       rarity:'common',    desc:'Log your first fitness habit'},
+  {id:'study_start',     emoji:'📚', name:'Study Start',         rarity:'common',    desc:'Log your first study habit'},
+  {id:'hydration_start', emoji:'💧', name:'Hydration Start',     rarity:'common',    desc:'Log your first health/water habit'},
+  {id:'daily_routine',   emoji:'🍽️', name:'Daily Routine',       rarity:'common',    desc:'Complete every habit in a single day'},
+  {id:'habit_creator',   emoji:'📊', name:'Habit Creator',       rarity:'common',    desc:'Create your first custom habit'},
+  {id:'movement',        emoji:'🚶', name:'Movement Start',      rarity:'common',    desc:'Complete any physical habit'},
+  {id:'focus_start',     emoji:'🧠', name:'Focus Start',         rarity:'common',    desc:'Finish your first Pomodoro session'},
+  {id:'sleep_disc',      emoji:'🛌', name:'Sleep Discipline',    rarity:'common',    desc:'Complete your night wind-down habit'},
+  {id:'no_phone',        emoji:'📵', name:'No Phone Start',      rarity:'common',    desc:'Complete a no-phone morning habit'},
+  {id:'coin_earner',     emoji:'🪙', name:'Coin Earner',         rarity:'common',    desc:'Earn your first 50 coins'},
+  {id:'first_quest',     emoji:'⚔️', name:'Quest Accepted',      rarity:'common',    desc:'Complete your first daily quest'},
+  {id:'routine_touch',   emoji:'📋', name:'Routine Touch',       rarity:'common',    desc:'Complete your first routine item'},
+  {id:'habit_3',         emoji:'🧩', name:'Triple Habit',        rarity:'common',    desc:'Complete 3 habits in one day'},
+  {id:'early_riser',     emoji:'🌄', name:'Early Riser',         rarity:'common',    desc:'Complete morning routine before 8 AM'},
+  {id:'mood_set',        emoji:'😊', name:'Mood Tracker',        rarity:'common',    desc:'Log your first daily mood'},
+  {id:'habits_10',       emoji:'🔢', name:'10 Habits Done',      rarity:'common',    desc:'Complete 10 total habits'},
+  {id:'habits_25',       emoji:'📌', name:'25 Habits Done',      rarity:'common',    desc:'Complete 25 total habits'},
+  {id:'level_2',         emoji:'⬆️', name:'Level 2 Reached',    rarity:'common',    desc:'Level up for the first time'},
+  {id:'streak_2',        emoji:'🔁', name:'2-Day Streak',        rarity:'common',    desc:'Two days in a row'},
+
+  // ── UNCOMMON (25) ─────────────────────────────────────────────────
+  {id:'streak_7',        emoji:'🔁', name:'7-Day Streak',        rarity:'uncommon',  desc:'7 consecutive days of habits'},
+  {id:'study_flow',      emoji:'📚', name:'Study Flow',          rarity:'uncommon',  desc:'Complete 5 study sessions'},
+  {id:'fitness_5',       emoji:'🏋️', name:'Fitness Consistency', rarity:'uncommon',  desc:'Log 5 workouts'},
+  {id:'hydration_7',     emoji:'💧', name:'Hydration Habit',     rarity:'uncommon',  desc:'Complete water habit 7 times'},
+  {id:'habits_50',       emoji:'📊', name:'50 Habits Done',      rarity:'uncommon',  desc:'50 total habit completions'},
+  {id:'weekly_fin',      emoji:'📅', name:'Weekly Finisher',     rarity:'uncommon',  desc:'Complete all habits for a full week'},
+  {id:'builder_10',      emoji:'🧾', name:'Habit Builder',       rarity:'uncommon',  desc:'Create 3 or more habits'},
+  {id:'prod_week',       emoji:'🚀', name:'Productivity Week',   rarity:'uncommon',  desc:'7 productive days in a row'},
+  {id:'level_5',         emoji:'📈', name:'Level 5 Reached',     rarity:'uncommon',  desc:'Reach level 5'},
+  {id:'meditation_5',    emoji:'🧘', name:'Meditation Starter',  rarity:'uncommon',  desc:'Complete 5 mindfulness habits'},
+  {id:'healthy_5',       emoji:'🍎', name:'Healthy Choices',     rarity:'uncommon',  desc:'Complete 5 health-category habits'},
+  {id:'focus_5',         emoji:'⏱️', name:'Focus Builder',       rarity:'uncommon',  desc:'Complete 5 focus sessions'},
+  {id:'reading_5',       emoji:'📖', name:'Reading Habit',       rarity:'uncommon',  desc:'Complete 5 study/reading habits'},
+  {id:'sleep_5',         emoji:'😴', name:'Sleep Consistency',   rarity:'uncommon',  desc:'Complete sleep habit 5 times'},
+  {id:'coins_200',       emoji:'💰', name:'Coin Stacker',        rarity:'uncommon',  desc:'Accumulate 200 total coins'},
+  {id:'quests_10',       emoji:'📜', name:'Quest Runner',        rarity:'uncommon',  desc:'Complete 10 daily quests'},
+  {id:'streak_5',        emoji:'🔥', name:'5-Day Streak',        rarity:'uncommon',  desc:'5 consecutive days'},
+  {id:'boss_spawn',      emoji:'💀', name:'Boss Spawner',        rarity:'uncommon',  desc:'Spawn your first boss fight'},
+  {id:'skill_1',         emoji:'🧭', name:'First Skill',         rarity:'uncommon',  desc:'Unlock your first skill tree node'},
+  {id:'habits_75',       emoji:'🎯', name:'75 Habits Done',      rarity:'uncommon',  desc:'Complete 75 total habits'},
+  {id:'level_3',         emoji:'🔼', name:'Level 3 Reached',     rarity:'uncommon',  desc:'Reach level 3'},
+  {id:'level_4',         emoji:'🔼', name:'Level 4 Reached',     rarity:'uncommon',  desc:'Reach level 4'},
+  {id:'focus_10',        emoji:'⏱️', name:'Focus Warrior',       rarity:'uncommon',  desc:'Complete 10 focus sessions'},
+  {id:'habits_100',      emoji:'💯', name:'100 Habits Done',     rarity:'uncommon',  desc:'Complete 100 total habits'},
+  {id:'routine_5',       emoji:'🗂️', name:'Routine Regular',     rarity:'uncommon',  desc:'Complete 5 daily routine items'},
+
+  // ── RARE (20) ─────────────────────────────────────────────────────
+  {id:'streak_14',       emoji:'🔥', name:'14-Day Streak',       rarity:'rare',      desc:'14 consecutive days of discipline'},
+  {id:'workout_15',      emoji:'🏋️', name:'Workout Warrior',     rarity:'rare',      desc:'Log 15 workouts'},
+  {id:'study_15',        emoji:'📚', name:'Study Master',        rarity:'rare',      desc:'Complete 15 study sessions'},
+  {id:'habits_200',      emoji:'📊', name:'200 Habits Done',     rarity:'rare',      desc:'200 total habit completions'},
+  {id:'perfect_week',    emoji:'🏆', name:'Perfect Week',        rarity:'rare',      desc:'Complete all habits 7 days straight'},
+  {id:'level_10',        emoji:'📈', name:'Level 10 Reached',    rarity:'rare',      desc:'Reach level 10'},
+  {id:'streak_20',       emoji:'📅', name:'20-Day Streak',       rarity:'rare',      desc:'20 consecutive days'},
+  {id:'focus_15',        emoji:'⏱️', name:'Focus Control',       rarity:'rare',      desc:'Complete 15 focus sessions'},
+  {id:'coins_500',       emoji:'💰', name:'Coin Hoarder',        rarity:'rare',      desc:'Accumulate 500 coins earned total'},
+  {id:'hydration_20',    emoji:'💧', name:'Hydration Master',    rarity:'rare',      desc:'Complete water habit 20 times'},
+  {id:'active_20',       emoji:'🚶', name:'Active Lifestyle',    rarity:'rare',      desc:'Complete 20 physical activities'},
+  {id:'reading_20',      emoji:'📖', name:'Reading Master',      rarity:'rare',      desc:'Complete 20 study/reading sessions'},
+  {id:'calm_15',         emoji:'🧠', name:'Mental Discipline',   rarity:'rare',      desc:'Complete 15 mindfulness habits'},
+  {id:'streak_21',       emoji:'🗓️', name:'21-Day Streak',       rarity:'rare',      desc:'Three full weeks of consistency'},
+  {id:'quests_25',       emoji:'📜', name:'Quest Champion',      rarity:'rare',      desc:'Complete 25 daily quests'},
+  {id:'boss_hurt',       emoji:'⚔️', name:'Boss Damage Dealer',  rarity:'rare',      desc:'Deal 50+ damage to a boss'},
+  {id:'skill_5',         emoji:'🧭', name:'Skill Collector',     rarity:'rare',      desc:'Unlock 5 skill tree nodes'},
+  {id:'level_8',         emoji:'📈', name:'Level 8 Reached',     rarity:'rare',      desc:'Reach level 8'},
+  {id:'habits_300',      emoji:'📊', name:'300 Habits Done',     rarity:'rare',      desc:'300 total habit completions'},
+  {id:'routine_stability',emoji:'🕰️',name:'Routine Stability',   rarity:'rare',      desc:'Complete 20 routine items total'},
+
+  // ── EPIC (15) ─────────────────────────────────────────────────────
+  {id:'streak_30',       emoji:'🔥', name:'30-Day Streak',       rarity:'epic',      desc:'One full month of consistency'},
+  {id:'habits_500',      emoji:'📊', name:'500 Habits Done',     rarity:'epic',      desc:'500 total habit completions'},
+  {id:'perfect_month',   emoji:'📅', name:'Perfect Month',       rarity:'epic',      desc:'Complete all habits for a full month'},
+  {id:'level_20',        emoji:'📈', name:'Level 20 Reached',    rarity:'epic',      desc:'Reach level 20'},
+  {id:'boss_first',      emoji:'⚔️', name:'Boss Slayer',         rarity:'epic',      desc:'Defeat your first boss fight'},
+  {id:'focus_30',        emoji:'⏱️', name:'Deep Focus Pro',      rarity:'epic',      desc:'Complete 30 focus sessions'},
+  {id:'active_50',       emoji:'🚶', name:'Active Life Pro',     rarity:'epic',      desc:'Complete 50 physical activities'},
+  {id:'hydration_30',    emoji:'💧', name:'Hydration Elite',     rarity:'epic',      desc:'Water habit done 30 times'},
+  {id:'reading_50',      emoji:'📖', name:'Knowledge Grinder',   rarity:'epic',      desc:'Complete 50 study/reading sessions'},
+  {id:'calm_30',         emoji:'🧠', name:'Emotional Control',   rarity:'epic',      desc:'Complete 30 mindfulness habits'},
+  {id:'prod_30',         emoji:'⚡', name:'Productivity Master', rarity:'epic',      desc:'Complete 30 perfect productive days'},
+  {id:'level_15',        emoji:'📈', name:'Level 15 Reached',    rarity:'epic',      desc:'Reach level 15'},
+  {id:'coins_1000',      emoji:'💰', name:'Coin Lord',           rarity:'epic',      desc:'Earn 1000 total coins'},
+  {id:'quests_50',       emoji:'📜', name:'Quest God',           rarity:'epic',      desc:'Complete 50 daily quests'},
+  {id:'skill_10',        emoji:'🧭', name:'Skill Master',        rarity:'epic',      desc:'Unlock 10 skill tree nodes'},
+
+  // ── LEGENDARY (12) ────────────────────────────────────────────────
+  {id:'streak_60',       emoji:'🔥', name:'60-Day Streak',       rarity:'legendary', desc:'60 days without breaking'},
+  {id:'habits_1000',     emoji:'📊', name:'1000 Habits Done',    rarity:'legendary', desc:'1000 total habit completions'},
+  {id:'level_50',        emoji:'📈', name:'Level 50 Reached',    rarity:'legendary', desc:'Reach level 50'},
+  {id:'unbreakable',     emoji:'🔁', name:'Unbreakable Discipline',rarity:'legendary',desc:'60-day streak without a miss'},
+  {id:'life_ctrl',       emoji:'⚡', name:'Life Controller',      rarity:'legendary', desc:'Master all 3 life stats above 80%'},
+  {id:'boss_3',          emoji:'⚔️', name:'Boss Hunter',         rarity:'legendary', desc:'Defeat 3 different boss fights'},
+  {id:'focus_100',       emoji:'⏱️', name:'Focus Legend',        rarity:'legendary', desc:'Complete 100 focus sessions'},
+  {id:'habits_750',      emoji:'📊', name:'750 Habits Done',     rarity:'legendary', desc:'750 total habit completions'},
+  {id:'level_30',        emoji:'📈', name:'Level 30 Reached',    rarity:'legendary', desc:'Reach level 30'},
+  {id:'streak_45',       emoji:'🗓️', name:'45-Day Streak',       rarity:'legendary', desc:'45 consecutive days of grind'},
+  {id:'coins_2000',      emoji:'💰', name:'Coin King',           rarity:'legendary', desc:'Earn 2000 total coins'},
+  {id:'skill_all',       emoji:'🧭', name:'Fully Skilled',       rarity:'legendary', desc:'Unlock every skill tree node'},
+
+  // ── SECRET (10) ───────────────────────────────────────────────────
+  {id:'recovery',        emoji:'💀', name:'Recovery Mode',       rarity:'secret',    desc:'Return with a streak after breaking one'},
+  {id:'silent_grinder',  emoji:'🕶️', name:'Silent Grinder',      rarity:'secret',    desc:'Earn 1000 XP total without skipping'},
+  {id:'comeback_king',   emoji:'⚡', name:'Comeback King',        rarity:'secret',    desc:'Rebuild a streak after losing it'},
+  {id:'ultimate_human',  emoji:'🌌', name:'Ultimate Human',       rarity:'secret',    desc:'Reach Level 50 with 60-day streak'},
+  {id:'phoenix',         emoji:'🔥', name:'Phoenix Mode',         rarity:'secret',    desc:'Complete 10 habits the day after missing all'},
+  {id:'hidden_disc',     emoji:'👁️', name:'Hidden Discipline',    rarity:'secret',    desc:'30 consecutive days with zero misses'},
+  {id:'unbreakable_mind',emoji:'🧠', name:'Unbreakable Mind',     rarity:'secret',    desc:'Recover streak 3 times in total'},
+  {id:'ghost_grinder',   emoji:'👻', name:'Ghost Grinder',        rarity:'secret',    desc:'Complete habits at midnight (11 PM–1 AM)'},
+  {id:'xp_millionaire',  emoji:'💎', name:'XP Millionaire',       rarity:'secret',    desc:'Earn 5000 total XP lifetime'},
+  {id:'triple_boss',     emoji:'🐲', name:'Dragon Slayer',        rarity:'secret',    desc:'Defeat all 3 preset boss types'},
+];
+
+const SHOP_DATA = {
+  themes:[
+    {id:'neon',icon:'🌈',name:'Neon Theme',desc:'Electric neon cyberpunk vibes',cost:300,type:'theme'},
+    {id:'cyber',icon:'💚',name:'Cyber Theme',desc:'Green matrix hacker aesthetic',cost:300,type:'theme'},
+    {id:'calm',icon:'💙',name:'Calm Theme',desc:'Soft blue mindful palette',cost:300,type:'theme'},
+  ],
+  boosters:[
+    {id:'xp2x',icon:'⚡',name:'XP ×2 (1 hour)',desc:'Double all XP for 60 minutes',cost:200,type:'booster'},
+    {id:'streak_shield',icon:'🛡️',name:'Streak Shield',desc:'Protect streak from one break',cost:150,type:'booster'},
+    {id:'coin2x',icon:'🪙',name:'Coin ×2 (1 hour)',desc:'Double coins for 60 minutes',cost:250,type:'booster'},
+  ],
+  avatar:[
+    {id:'avatar_aura1',icon:'✨',name:'Cyan Aura',desc:'Glowing cyan energy field',cost:400,type:'avatar'},
+    {id:'avatar_aura2',icon:'💫',name:'Purple Aura',desc:'Mystical purple force field',cost:600,type:'avatar'},
+    {id:'avatar_aura3',icon:'🌟',name:'Gold Aura',desc:'Legendary golden aura',cost:1000,type:'avatar'},
+  ],
+};
+
+const BOSSES_PRESET = [
+  {icon:'🧟',name:'Procrastination Boss',desc:'Feeds on your delay and avoidance',baseHp:30,xp:300,coins:150,id:'boss_proc'},
+  {icon:'😴',name:'Laziness Monster',desc:'Drains your energy and motivation',baseHp:20,xp:200,coins:100,id:'boss_lazy'},
+  {icon:'📱',name:'Distraction Dragon',desc:'Breathes social media and chaos',baseHp:25,xp:250,coins:120,id:'boss_distr'},
+];
+
+const SKILL_TREE = {
+  study:[
+    {id:'sk1',icon:'📖',name:'Speed Read',max:3,effect:'Study XP +10%'},
+    {id:'sk2',icon:'🧠',name:'Memory Lock',max:3,effect:'Retention boost'},
+    {id:'sk3',icon:'📝',name:'Note Master',max:3,effect:'Notes give XP'},
+    {id:'sk4',icon:'🎓',name:'Scholar Mind',max:3,effect:'Double study rewards'},
+  ],
+  fitness:[
+    {id:'sk5',icon:'💪',name:'Iron Will',max:3,effect:'Workout XP +15%'},
+    {id:'sk6',icon:'🏃',name:'Cardio King',max:3,effect:'Energy regen +10%'},
+    {id:'sk7',icon:'🥗',name:'Nutrition',max:3,effect:'Health habits +coins'},
+    {id:'sk8',icon:'⚡',name:'Peak Form',max:3,effect:'Full day bonus +50 XP'},
+  ],
+  mindfulness:[
+    {id:'sk9',icon:'🧘',name:'Inner Peace',max:3,effect:'Mood boosts XP'},
+    {id:'sk10',icon:'🌊',name:'Flow State',max:3,effect:'Focus XP +20%'},
+    {id:'sk11',icon:'🔮',name:'Clarity',max:3,effect:'Streak bonus +5%'},
+    {id:'sk12',icon:'🌟',name:'Zen Master',max:3,effect:'No-miss days ×2 reward'},
+  ],
+  productivity:[
+    {id:'sk13',icon:'📊',name:'Optimizer',max:3,effect:'Daily quests give extra XP'},
+    {id:'sk14',icon:'🚀',name:'Launch Mode',max:3,effect:'First habit of day ×2 XP'},
+    {id:'sk15',icon:'⏱️',name:'Time Lord',max:3,effect:'Focus sessions +20% XP'},
+    {id:'sk16',icon:'🏆',name:'Elite Mode',max:3,effect:'Perfect day bonus +100 XP'},
+  ],
+};
+
+const COACH_MESSAGES = [
+  {cond:s=>s.streak>=7, msg:"<strong>🔥 7-Day Streak!</strong> You're building something real here. Consistency is your superpower. Don't stop now — the habit is forming."},
+  {cond:s=>s.streak>=3, msg:"<strong>⚡ 3 Days Strong!</strong> You're past the hardest part. Keep compounding. Every day adds to your discipline score."},
+  {cond:s=>s.stats.discipline<30, msg:"<strong>🧠 Low Discipline Detected.</strong> Your discipline score is low. Start small — complete just 1 habit per day to rebuild momentum."},
+  {cond:s=>s.totalHabitsDone>50, msg:"<strong>📊 50 Habits Completed!</strong> You're a habit machine. Your brain is literally rewiring itself. Trust the process."},
+  {cond:s=>s.mood<=2, msg:"<strong>😔 Rough Day?</strong> That's okay. Even doing 1 small habit on hard days is a massive win. You're still in the game."},
+  {cond:s=>s.mood===5, msg:"<strong>🔥 You're ON FIRE!</strong> Today is the perfect day to go 100%. Energy like this is rare — use every second of it."},
+  {cond:()=>true, msg:"<strong>🤖 Daily Tip:</strong> The most powerful thing you can do is complete your morning routine. It sets the energy for the entire day."},
+];
+
+const QUEST_POOL = [
+  {icon:'⚔️',name:'Complete 3 habits today',xp:80,coins:30},
+  {icon:'📚',name:'Study for 1 hour straight',xp:100,coins:40},
+  {icon:'🏋️',name:'Do your workout without skipping',xp:90,coins:35},
+  {icon:'💧',name:'Drink 8 glasses of water',xp:50,coins:20},
+  {icon:'🌅',name:'Complete morning routine fully',xp:120,coins:50},
+  {icon:'🧘',name:'10 minutes meditation',xp:60,coins:25},
+  {icon:'📱',name:'No social media until 3PM',xp:80,coins:30},
+  {icon:'😴',name:'Sleep before 11:00 PM',xp:70,coins:30},
+  {icon:'📝',name:'Write your goals for the day',xp:40,coins:15},
+  {icon:'🚶',name:'10,000 steps or 30min walk',xp:75,coins:30},
+];
+
+// ════════════════════════════════════════════════════
+//  GAME STATE
+// ════════════════════════════════════════════════════
+let G = {
+  class:'warrior', name:'Player', vision:'',
+  xp:0, totalXp:0, level:1, coins:0, skillPoints:0,
+  streak:0, globalStreak:0, lastDay:null,
+  habits:[], routineDone:{}, quests:[], questsDoneToday:[],
+  boss:null, bossHistory:[],
+  focusSessions:0, focusStreak:0, focusXpTotal:0,
+  skills:{}, ownedItems:[], activeTheme:'default',
+  totalHabitsDone:0, totalWorkouts:0, totalStudy:0, totalFocus:0,
+  achievements:{}, mood:0, moodHistory:[],
+  energy:100, dailyLog:{}, weekChallengeProgress:0,
+  auraLevel:0, stats:{discipline:0,focus:0,consistency:0},
+  streakShield:false, xpMultiplier:1, coinMultiplier:1,
+};
+
+function save(){localStorage.setItem('rpg2_g',JSON.stringify(G))}
+function load(){
+  const r=localStorage.getItem('rpg2_g');
+  if(r){try{Object.assign(G,JSON.parse(r))}catch(e){}}
+}
+
+// ════════════════════════════════════════════════════
+//  ONBOARDING
+// ════════════════════════════════════════════════════
+function selectClass(c){
+  document.querySelectorAll('.cls-btn').forEach(b=>{
+    b.className='cls-btn';
+  });
+  document.getElementById('cls-'+c).className='cls-btn sel-'+c;
+  G.class=c;
+}
+function initGame(){
+  if(!G.class){showToast('Choose your class!');return}
+  const n=document.getElementById('ob-name').value.trim();
+  if(!n){showToast('Enter your name!');return}
+  G.name=n;
+  G.vision=document.getElementById('ob-vision').value||'Become the best version of myself';
+  G.habits=JSON.parse(JSON.stringify(CLASS_HABITS[G.class]));
+  G.lastDay=todayStr();
+  generateQuests(false);
+  save();
+  launchApp();
+  checkAchievements();
+}
+
+// ════════════════════════════════════════════════════
+//  LAUNCH
+// ════════════════════════════════════════════════════
+function launchApp(){
+  document.getElementById('s-onboard').classList.remove('active');
+  document.getElementById('bot-nav').classList.add('visible');
+  checkDayReset();
+  renderDashboard();
+  nav('dashboard',document.querySelector('.nav-btn'));
+  setInterval(checkAutoAch,30000);
+}
+
+function checkDayReset(){
+  const today=todayStr();
+  if(G.lastDay && G.lastDay!==today){
+    // Log yesterday
+    const doneHabits=G.habits.filter(h=>h.done).length;
+    const totalH=G.habits.length||1;
+    const pct=Math.round(doneHabits/totalH*100);
+    G.dailyLog[G.lastDay]={pct,habitsD:doneHabits,habitsT:totalH,xp:G.totalXp,quests:G.questsDoneToday.length};
+    // Streak
+    if(pct>=50||G.streakShield){G.globalStreak++;G.streakShield=false;}
+    else if(!isSunday()){G.globalStreak=0;}
+    G.streak=G.globalStreak;
+    // Reset
+    G.habits.forEach(h=>{if(h.done)h.streak++;else if(!isSunday())h.streak=0; h.done=false;});
+    G.routineDone={};
+    G.questsDoneToday=[];
+    generateQuests(false);
+    G.lastDay=today;
+    G.energy=Math.min(100,G.energy+30);
+    save();
+  }
+}
+function isSunday(){return new Date().getDay()===0}
+function todayStr(){return new Date().toISOString().split('T')[0]}
+
+// ════════════════════════════════════════════════════
+//  DASHBOARD
+// ════════════════════════════════════════════════════
+function renderDashboard(){
+  const cls=G.class,icons={warrior:'🛡️',scholar:'📚',hustler:'💰'},names={warrior:'Warrior',scholar:'Scholar',hustler:'Hustler'};
+  document.getElementById('hb-class').textContent=`${icons[cls]} ${names[cls]}`;
+  document.getElementById('hb-name').textContent=G.name;
+  document.getElementById('hb-vision').textContent=`"${G.vision}"`;
+  document.getElementById('tb-streak').innerHTML=`<span class="fire-wrap">🔥</span> ${G.streak}`;
+  document.getElementById('tb-xp-val').textContent=G.xp;
+  document.getElementById('tb-coins-val').textContent=G.coins;
+  updateLevelDisplay();
+  updateStats();
+  renderHabits();
+  renderQuests();
+  renderDashBoss();
+  updateEnergy();
+  if(G.mood)applyMoodDisplay(G.mood);
+}
+
+function updateLevelDisplay(){
+  let lv=1,prev=0,next=XP_TABLE[1];
+  for(let i=1;i<XP_TABLE.length;i++){
+    if(G.totalXp>=XP_TABLE[i]){lv=i+1;prev=XP_TABLE[i];next=XP_TABLE[Math.min(i+1,XP_TABLE.length-1)];}
+    else break;
+  }
+  const oldLv=G.level; G.level=lv;
+  if(lv>oldLv&&oldLv>1) triggerLevelUp(lv);
+  document.getElementById('hb-lvl').textContent=lv;
+  document.getElementById('hb-lv-title').textContent=LEVEL_TITLES[Math.min(lv-1,LEVEL_TITLES.length-1)];
+  const pct=Math.min(100,Math.round((G.totalXp-prev)/(next-prev)*100));
+  document.getElementById('xp-fill').style.width=pct+'%';
+  document.getElementById('xp-cur').textContent=G.totalXp-prev;
+  document.getElementById('xp-max').textContent=next-prev;
+  const sp=document.getElementById('skill-points-display');
+  if(sp) sp.textContent=G.skillPoints;
+}
+
+function updateStats(){
+  const done=G.habits.filter(h=>h.done).length,total=G.habits.length||1;
+  const hPct=Math.round(done/total*100);
+  G.stats.discipline=Math.min(100,Math.round((hPct+(G.streak>0?Math.min(G.streak*2,30):0))/1.3));
+  G.stats.focus=Math.min(100,Math.round(hPct+(G.focusSessions>0?Math.min(G.focusSessions*5,40):0)));
+  G.stats.consistency=Math.min(100,Math.round((G.streak/Math.max(G.streak,7))*70+(hPct*0.3)));
+  ['discipline','focus','consistency'].forEach(k=>{
+    const el=document.getElementById('stat-'+k.replace('discipline','disc'));
+    if(el)el.textContent=G.stats[k]+'%';
+  });
+}
+
+function updateEnergy(){
+  const ef=document.getElementById('energy-fill'),ev=document.getElementById('energy-val');
+  if(ef)ef.style.width=G.energy+'%';
+  if(ev)ev.textContent=G.energy+'/100';
+}
+
+// ════════════════════════════════════════════════════
+//  HABITS
+// ════════════════════════════════════════════════════
+const EMOJIS=['🏋️','📚','💧','🧘','💼','🚿','🥗','😴','📝','🎵','🏃','🧹','💊','🌞','📵','🎨','📖','🚶','💡','🔔'];
+
+function openAddHabit(){
+  const ep=document.getElementById('habit-emoji-picker');
+  ep.innerHTML=EMOJIS.map(e=>`<button class="ep-btn" onclick="selectEmoji('${e}',this)">${e}</button>`).join('');
+  document.getElementById('habit-modal').classList.add('open');
+}
+let selectedEmoji='🏋️';
+function selectEmoji(e,btn){
+  selectedEmoji=e;
+  document.querySelectorAll('.ep-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function addHabit(){
+  const name=document.getElementById('h-name').value.trim();
+  if(!name){showToast('Enter habit name!');return}
+  const custom=document.getElementById('h-emoji-custom').value.trim();
+  const emoji=custom||selectedEmoji||'🏋️';
+  G.habits.push({
+    id:Date.now(),emoji,name,
+    cat:document.getElementById('h-cat').value,
+    xp:parseInt(document.getElementById('h-xp').value)||30,
+    time:document.getElementById('h-time').value,
+    freq:document.getElementById('h-freq').value,
+    streak:0,done:false
+  });
+  closeModal('habit-modal');
+  renderHabits();
+  save();
+  checkAchievements();
+  showToast(`🔥 ${name} habit added!`);
+}
+
+function renderHabits(){
+  const list=document.getElementById('habit-list');
+  if(!list)return;
+  // Group by time
+  const groups={morning:[],anytime:[],night:[]};
+  G.habits.forEach(h=>groups[h.time||'anytime'].push(h));
+  let html='';
+  const groupLabels={morning:'🌄 Morning',anytime:'☀️ During Day',night:'🌙 Night'};
+  ['morning','anytime','night'].forEach(t=>{
+    if(!groups[t].length)return;
+    html+=`<div class="section-t" style="margin:10px 0 8px;font-size:11px">${groupLabels[t]}</div>`;
+    groups[t].forEach(h=>{
+      html+=`<div class="habit-item${h.done?' done':''}" onclick="toggleHabit(${h.id})">
+        <div class="hi-emoji">${h.emoji}</div>
+        <div class="hi-info">
+          <div class="hi-name">${h.name}</div>
+          <div class="hi-meta">
+            <span class="hi-cat">${h.cat}</span>
+            ${h.streak>0?`<span class="hi-streak">🔥${h.streak}</span>`:''}
+          </div>
+        </div>
+        <div class="hi-xp">+${h.xp} XP</div>
+        <div class="hi-check">${h.done?'✓':''}</div>
+      </div>`;
+    });
+  });
+  if(!html)html='<div class="no-data"><div class="nd-icon">📋</div>No habits yet. Add your first one!</div>';
+  list.innerHTML=html;
+  // Combo check
+  const doneCount=G.habits.filter(h=>h.done).length;
+  const combo=document.getElementById('habit-combo');
+  const cc=document.getElementById('combo-count');
+  if(doneCount>=3&&combo){combo.style.display='flex';if(cc)cc.textContent=Math.floor(doneCount/3)+1;}
+  else if(combo)combo.style.display='none';
+  const lbl=document.getElementById('habit-done-label');
+  if(lbl)lbl.textContent=`${G.habits.filter(h=>h.done).length}/${G.habits.length}`;
+}
+
+function toggleHabit(id){
+  const h=G.habits.find(x=>x.id===id);
+  if(!h)return;
+  h.done=!h.done;
+  let xpGain=h.xp*G.xpMultiplier;
+  let coinsGain=Math.round(h.xp*0.3*G.coinMultiplier);
+  if(h.done){
+    const doneCount=G.habits.filter(x=>x.done).length;
+    if(doneCount>=3){const mul=1+(Math.floor(doneCount/3)*0.1);xpGain=Math.round(xpGain*mul);coinsGain=Math.round(coinsGain*mul);}
+    gainXP(xpGain,event);
+    gainCoins(coinsGain);
+    G.totalHabitsDone++;
+    // Category tracking
+    if(h.cat==='Fitness')G.totalWorkouts++;
+    if(h.cat==='Study')G.totalStudy++;
+    G.energy=Math.max(0,G.energy-5);
+  } else {
+    G.xp=Math.max(0,G.xp-h.xp);
+    G.totalXp=Math.max(0,G.totalXp-h.xp);
+    document.getElementById('tb-xp-val').textContent=G.xp;
+  }
+  updateStats();
+  renderHabits();
+  save();
+  checkAchievements();
+}
+
+// ════════════════════════════════════════════════════
+//  QUESTS
+// ════════════════════════════════════════════════════
+function generateQuests(showToastMsg=true){
+  const shuffled=[...QUEST_POOL].sort(()=>Math.random()-.5);
+  G.quests=shuffled.slice(0,4).map((q,i)=>({...q,id:Date.now()+i,done:false}));
+  G.questsDoneToday=[];
+  renderQuests();
+  save();
+  if(showToastMsg)showToast('🎲 New quests generated!');
+}
+function renderQuests(){
+  const list=document.getElementById('quest-list');
+  if(!list)return;
+  if(!G.quests||!G.quests.length){list.innerHTML='<div class="no-data"><div class="nd-icon">⚔️</div>No quests. Tap regenerate.</div>';return}
+  list.innerHTML=G.quests.map(q=>`
+    <div class="quest-item${q.done?' done':''}" onclick="completeQuest(${q.id})">
+      <div class="qi-icon">${q.done?'✅':q.icon}</div>
+      <div class="qi-info">
+        <div class="qi-name">${q.name}</div>
+        <div class="qi-meta">${q.done?'Completed ✓':'Tap to complete'} · 🪙 ${q.coins}</div>
+      </div>
+      <div class="qi-xp">${q.done?'Done':'+'+q.xp+' XP'}</div>
+    </div>`).join('');
+}
+function completeQuest(id){
+  const q=G.quests.find(x=>x.id===id);
+  if(!q||q.done)return;
+  q.done=true;
+  G.questsDoneToday.push(id);
+  gainXP(q.xp*G.xpMultiplier,event);
+  gainCoins(q.coins*G.coinMultiplier);
+  renderQuests();
+  save();
+  checkAchievements();
+}
+
+// ════════════════════════════════════════════════════
+//  BOSS FIGHTS
+// ════════════════════════════════════════════════════
+function renderBossScreen(){
+  const c=document.getElementById('boss-screen-content');
+  if(!c)return;
+  let html=`<div class="content fade-in">`;
+  // Active boss
+  if(G.boss&&G.boss.hp>0){
+    const pct=Math.round(G.boss.hp/G.boss.totalHp*100);
+    const dl=new Date(G.boss.deadline);
+    const days=Math.max(0,Math.ceil((dl-new Date())/(864e5)));
+    html+=`<div class="boss-arena">
+      <div class="ba-bg"></div>
+      <div class="boss-header">
+        <div class="boss-icon-wrap">${G.boss.icon}</div>
+        <div class="boss-info">
+          <div class="boss-name">${G.boss.name}</div>
+          <div class="boss-sub">${days} days remaining · HP: ${G.boss.hp}/${G.boss.totalHp}</div>
+        </div>
+      </div>
+      <div class="hp-label"><span>BOSS HP</span><span>${pct}%</span></div>
+      <div class="hp-bar"><div class="hp-fill" style="width:${pct}%"></div></div>
+      <div class="boss-reward">
+        <div class="boss-rew-pill"><strong>+${G.boss.xp} XP</strong>Victory XP</div>
+        <div class="boss-rew-pill"><strong>+${G.boss.coins} 🪙</strong>Coins</div>
+        <div class="boss-rew-pill"><strong>+2 SP</strong>Skill Points</div>
+      </div>
+      <button class="boss-atk-btn" style="margin-top:12px" onclick="attackBoss()">⚔️ ATTACK BOSS (Complete habit to deal damage)</button>
+    </div>`;
+  } else if(G.boss&&G.boss.hp<=0){
+    html+=`<div class="card" style="text-align:center;padding:30px">
+      <div style="font-size:50px;margin-bottom:12px">🏆</div>
+      <div style="font-family:'Exo 2',sans-serif;font-size:20px;font-weight:800;color:var(--gold);margin-bottom:8px">BOSS DEFEATED!</div>
+      <div style="color:var(--muted2);margin-bottom:16px">${G.boss.name} has been vanquished!</div>
+      <button class="boss-atk-btn" onclick="clearBoss()">Continue →</button>
+    </div>`;
+  } else {
+    html+=`<div class="no-data" style="padding:30px 16px"><div class="nd-icon">💀</div><div style="margin-bottom:16px">No active boss. Spawn one to begin!</div></div>`;
+  }
+  // Preset bosses
+  html+=`<div class="section-hd" style="margin-top:16px"><div class="section-t">⚔️ SPAWN BOSS</div></div>`;
+  BOSSES_PRESET.forEach(b=>{
+    html+=`<div class="card2" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="spawnPresetBoss('${b.id}')">
+      <div style="font-size:36px">${b.icon}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700">${b.name}</div>
+        <div style="font-size:12px;color:var(--muted2)">${b.desc}</div>
+        <div style="font-size:11px;color:var(--red);margin-top:3px">HP: ${b.baseHp} · +${b.xp} XP · +${b.coins}🪙</div>
+      </div>
+      <div style="font-size:22px">⚔️</div>
+    </div>`;
+  });
+  html+=`<button class="boss-atk-btn" style="margin-top:12px;background:linear-gradient(135deg,var(--purple),var(--accent2))" onclick="document.getElementById('boss-modal').classList.add('open')">+ Custom Boss</button>`;
+  html+=`</div>`;
+  c.innerHTML=html;
+}
+function renderDashBoss(){
+  const sec=document.getElementById('dash-boss-section');
+  if(!sec)return;
+  if(!G.boss||G.boss.hp<=0){sec.innerHTML='';return}
+  const pct=Math.round(G.boss.hp/G.boss.totalHp*100);
+  sec.innerHTML=`<div class="section-hd" style="margin-top:14px"><div class="section-t">⚔️ ACTIVE BOSS</div></div>
+  <div class="boss-arena" style="padding:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="font-size:34px">${G.boss.icon}</span>
+      <div><div class="boss-name" style="font-size:14px">${G.boss.name}</div><div class="boss-sub">HP ${G.boss.hp}/${G.boss.totalHp}</div></div>
+    </div>
+    <div class="hp-bar"><div class="hp-fill" style="width:${pct}%"></div></div>
+    <button class="boss-atk-btn" style="margin-top:10px;padding:10px" onclick="attackBoss()">⚔️ ATTACK</button>
+  </div>`;
+}
+function attackBoss(){
+  const done=G.habits.filter(h=>h.done).length;
+  if(done===0){showToast('Complete a habit first to deal damage!');return}
+  if(!G.boss||G.boss.hp<=0)return;
+  const dmg=Math.round(done*2);
+  G.boss.hp=Math.max(0,G.boss.hp-dmg);
+  showToast(`⚔️ Dealt ${dmg} damage!`);
+  spawnPop(`-${dmg}HP`,{x:window.innerWidth/2,y:window.innerHeight/3},'var(--red)');
+  if(G.boss.hp<=0){
+    gainXP(G.boss.xp,null);gainCoins(G.boss.coins);G.skillPoints+=2;
+    G.bossHistory.push({...G.boss,defeatedAt:todayStr()});
+    showToast('🏆 BOSS DEFEATED! Legendary rewards!');
+    checkAchievements();
+  }
+  save();
+  renderBossScreen();renderDashBoss();
+}
+function spawnBoss(){
+  const name=document.getElementById('b-name').value.trim();
+  if(!name){showToast('Enter boss name!');return}
+  const deadline=document.getElementById('b-deadline').value||(new Date(Date.now()+30*864e5).toISOString().split('T')[0]);
+  G.boss={icon:'💀',name,totalHp:parseInt(document.getElementById('b-hp').value)||50,hp:parseInt(document.getElementById('b-hp').value)||50,
+    deadline,xp:parseInt(document.getElementById('b-xp').value)||500,coins:200};
+  closeModal('boss-modal');renderBossScreen();renderDashBoss();save();showToast('💀 Boss spawned!');
+}
+function spawnPresetBoss(id){
+  if(G.boss&&G.boss.hp>0){showToast('Defeat current boss first!');return}
+  const b=BOSSES_PRESET.find(x=>x.id===id);
+  if(!b)return;
+  const deadline=new Date(Date.now()+14*864e5).toISOString().split('T')[0];
+  G.boss={...b,totalHp:b.baseHp,hp:b.baseHp,deadline};
+  save();renderBossScreen();renderDashBoss();showToast(`${b.icon} ${b.name} has been spawned!`);
+}
+function clearBoss(){G.boss=null;save();renderBossScreen();renderDashBoss();}
+
+// ════════════════════════════════════════════════════
+//  FOCUS / POMODORO
+// ════════════════════════════════════════════════════
+let focusMins=25,focusRunning=false,focusInterval=null,focusRemaining=0;
+function setFocusMode(mins,btn){
+  if(focusRunning)return;
+  focusMins=mins;focusRemaining=mins*60;
+  document.getElementById('focus-timer').textContent=formatTime(focusRemaining);
+  document.querySelectorAll('.fmb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleFocus(){
+  if(focusRunning){
+    clearInterval(focusInterval);focusRunning=false;
+    document.getElementById('focus-play-btn').textContent='▶';
+    document.getElementById('focus-timer').classList.remove('running');
+    document.getElementById('focus-label').textContent='Paused';
+  } else {
+    if(focusRemaining<=0)focusRemaining=focusMins*60;
+    focusRunning=true;
+    document.getElementById('focus-play-btn').textContent='⏸';
+    document.getElementById('focus-timer').classList.add('running');
+    document.getElementById('focus-label').textContent='FOCUS MODE ACTIVE 🔥';
+    focusInterval=setInterval(()=>{
+      focusRemaining--;
+      document.getElementById('focus-timer').textContent=formatTime(focusRemaining);
+      if(focusRemaining<=0){
+        clearInterval(focusInterval);focusRunning=false;
+        document.getElementById('focus-play-btn').textContent='▶';
+        document.getElementById('focus-timer').classList.remove('running');
+        completeFocusSession();
+      }
+    },1000);
+  }
+}
+function resetFocus(){
+  clearInterval(focusInterval);focusRunning=false;focusRemaining=focusMins*60;
+  document.getElementById('focus-timer').textContent=formatTime(focusRemaining);
+  document.getElementById('focus-play-btn').textContent='▶';
+  document.getElementById('focus-timer').classList.remove('running');
+  document.getElementById('focus-label').textContent='Ready to focus';
+}
+function skipFocus(){resetFocus();}
+function completeFocusSession(){
+  const xpReward=Math.round(focusMins*2*G.xpMultiplier);
+  const coinsReward=Math.round(focusMins*G.coinMultiplier);
+  G.focusSessions++;G.totalFocus++;G.focusStreak++;G.focusXpTotal+=xpReward;
+  gainXP(xpReward,null);gainCoins(coinsReward);
+  G.energy=Math.max(0,G.energy-10);
+  document.getElementById('focus-sessions').textContent=G.focusSessions;
+  document.getElementById('focus-streak').textContent=G.focusStreak;
+  document.getElementById('focus-xp-earned').textContent=G.focusXpTotal;
+  document.getElementById('focus-label').textContent=`Session complete! +${xpReward} XP 🎉`;
+  showCoachMessage();save();checkAchievements();
+}
+function showCoachMessage(){
+  const msg=COACH_MESSAGES.find(m=>m.cond(G))||COACH_MESSAGES[COACH_MESSAGES.length-1];
+  const el=document.getElementById('focus-coach-text');
+  if(el)el.innerHTML=msg.msg;
+}
+function formatTime(s){const m=Math.floor(s/60),sec=s%60;return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`}
+
+// ════════════════════════════════════════════════════
+//  SKILL TREE
+// ════════════════════════════════════════════════════
+function renderSkillTree(){
+  const c=document.getElementById('skill-tree-content');
+  if(!c)return;
+  const branches={study:'📚 Study',fitness:'🏋️ Fitness',mindfulness:'🧘 Mindfulness',productivity:'⚡ Productivity'};
+  let html='<div class="content fade-in">';
+  html+=`<div class="card" style="margin-bottom:14px;text-align:center">
+    <div style="font-size:12px;color:var(--muted2);margin-bottom:4px">AVAILABLE SKILL POINTS</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:36px;font-weight:700;color:var(--gold)">${G.skillPoints}</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px">Earned by leveling up</div>
+  </div>`;
+  Object.keys(SKILL_TREE).forEach(branch=>{
+    html+=`<div class="skill-branch"><div class="sb-title">${branches[branch]}</div><div class="skills-row">`;
+    SKILL_TREE[branch].forEach(skill=>{
+      const lvl=G.skills[skill.id]||0;
+      const unlocked=lvl>0,maxed=lvl>=skill.max;
+      html+=`<div class="skill-node ${maxed?'maxed':unlocked?'unlocked':G.skillPoints>0?'':'locked'}" onclick="upgradeSkill('${skill.id}',${skill.max})">
+        <div class="sn-icon">${skill.icon}</div>
+        <div class="sn-name">${skill.name}</div>
+        <div class="sn-level">${maxed?'MAX':lvl>0?`Lv${lvl}`:'Cost:1SP'}</div>
+        <div class="sn-dots">${Array(skill.max).fill(0).map((_,i)=>`<div class="sn-dot${i<lvl?' filled':''}"></div>`).join('')}</div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  html+='</div>';
+  c.innerHTML=html;
+}
+function upgradeSkill(id,max){
+  const cur=G.skills[id]||0;
+  if(cur>=max){showToast('Already maxed!');return}
+  if(G.skillPoints<=0){showToast('No skill points! Level up to earn SP.');return}
+  G.skills[id]=(cur||0)+1;G.skillPoints--;
+  showToast(`⚡ Skill upgraded to Lv${G.skills[id]}!`);
+  save();renderSkillTree();
+}
+
+// ════════════════════════════════════════════════════
+//  ANALYTICS
+// ════════════════════════════════════════════════════
+function renderAnalytics(){
+  const c=document.getElementById('analytics-content');
+  if(!c)return;
+  const today=new Date();
+  const month=today.getMonth(),year=today.getFullYear();
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  // Heatmap
+  let heatCells='';
+  for(let i=0;i<firstDay;i++)heatCells+=`<div class="hm-day hm-0"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const str=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const log=G.dailyLog[str];
+    const isToday=d===today.getDate();
+    let cls='hm-0';
+    if(log){if(log.pct>=80)cls='hm-4';else if(log.pct>=60)cls='hm-3';else if(log.pct>=30)cls='hm-2';else cls='hm-1';}
+    heatCells+=`<div class="hm-day ${cls}${isToday?' hm-today':''}" title="${str}: ${log?log.pct+'%':'No data'}"></div>`;
+  }
+  // Weekly bars
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let bars='',labels='';
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);
+    const str=d.toISOString().split('T')[0];
+    const log=G.dailyLog[str];
+    const pct=log?log.pct:0;
+    bars+=`<div class="chart-bar" style="height:${pct}%" data-val="${pct}%"></div>`;
+    labels+=`<div class="chart-label">${days[d.getDay()]}</div>`;
+  }
+  // Productivity score
+  const todayDone=G.habits.filter(h=>h.done).length;
+  const todayTotal=G.habits.length||1;
+  const todayScore=Math.round(todayDone/todayTotal*100);
+  c.innerHTML=`<div class="content fade-in">
+    <div class="card">
+      <div class="section-hd"><div class="section-t">📊 TODAY'S SCORE</div></div>
+      <div style="text-align:center;padding:10px 0">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:60px;font-weight:700;color:var(--accent);line-height:1">${todayScore}%</div>
+        <div style="font-size:13px;color:var(--muted2);margin-top:6px">${todayDone}/${todayTotal} habits · ${G.questsDoneToday?.length||0} quests</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-hd"><div class="section-t">📅 WEEKLY ACTIVITY</div></div>
+      <div class="chart-bar-wrap">${bars}</div>
+      <div class="chart-labels">${labels}</div>
+    </div>
+    <div class="card">
+      <div class="section-hd"><div class="section-t">🗓 MONTHLY HEATMAP</div></div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;font-size:9px;color:var(--muted);text-align:center">
+        ${['S','M','T','W','T','F','S'].map(d=>`<div>${d}</div>`).join('')}
+      </div>
+      <div class="heatmap-grid">${heatCells}</div>
+    </div>
+    <div class="card">
+      <div class="section-hd"><div class="section-t">⚡ LIFETIME STATS</div></div>
+      <div class="lifetime-grid">
+        <div class="lt-box"><div class="lt-v" style="color:var(--gold)">${G.totalXp}</div><div class="lt-l">Total XP</div></div>
+        <div class="lt-box"><div class="lt-v" style="color:var(--green)">${G.totalHabitsDone}</div><div class="lt-l">Habits Done</div></div>
+        <div class="lt-box"><div class="lt-v" style="color:var(--red)">${G.totalWorkouts}</div><div class="lt-l">Workouts</div></div>
+        <div class="lt-box"><div class="lt-v" style="color:var(--accent)">${G.totalStudy}</div><div class="lt-l">Study Sessions</div></div>
+        <div class="lt-box"><div class="lt-v" style="color:var(--purple)">${G.totalFocus}</div><div class="lt-l">Focus Sessions</div></div>
+        <div class="lt-box"><div class="lt-v" style="color:var(--orange)">${G.streak}</div><div class="lt-l">Max Streak</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-hd"><div class="section-t">📈 LIFE STATS</div></div>
+      ${['discipline','focus','consistency'].map(k=>`
+        <div class="life-stat" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+            <span>${k==='discipline'?'🧠 Discipline':k==='focus'?'🎯 Focus':'🔁 Consistency'}</span>
+            <span style="font-family:'Share Tech Mono',monospace;color:var(--accent)">${G.stats[k]}%</span>
+          </div>
+          <div class="xp-bar"><div class="xp-fill" style="width:${G.stats[k]}%"></div></div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════
+//  MOOD
+// ════════════════════════════════════════════════════
+function setMood(val,btn){
+  G.mood=val;
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  applyMoodDisplay(val);
+  G.moodHistory.push({date:todayStr(),mood:val});
+  save();checkAchievements();
+}
+const MOOD_MSGS={
+  5:{strong:'🔥 ON FIRE TODAY!',text:'Your energy is at peak. Complete ALL habits today — this is a rare opportunity. Push to 100% and bank the streak XP bonus.'},
+  4:{strong:'😄 Feeling Great!',text:'Solid day ahead. Capitalize on this mood — tackle your hardest tasks first when your energy is high.'},
+  3:{strong:'😐 Neutral Mode',text:'Middle-ground days are where discipline is built. You don\'t need to feel great to do great. Show up anyway.'},
+  2:{strong:'😔 Tough Day',text:'Low energy detected. Complete just 1 habit minimum. That\'s your only goal today. One win keeps the streak alive.'},
+  1:{strong:'😴 Running on Empty',text:'Rest is part of the system. Do your minimum, protect your streak with a shield if needed, and sleep early. Recovery = progress.'},
+};
+function applyMoodDisplay(val){
+  const ins=document.getElementById('mood-insight');
+  if(!ins)return;
+  const m=MOOD_MSGS[val];
+  ins.style.display='block';
+  ins.innerHTML=`<strong>${m.strong}</strong>${m.text}`;
+}
+
+// ════════════════════════════════════════════════════
+//  DAILY ROUTINE
+// ════════════════════════════════════════════════════
+function renderRoutine(){
+  const c=document.getElementById('routine-content');
+  if(!c)return;
+  const today=new Date();
+  const dow=today.getDay();
+  let html=`<div class="content fade-in">`;
+  // Saturday/Sunday special
+  if(dow===6){
+    html+=`<div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,rgba(191,95,255,.06),rgba(0,240,255,.04));border-color:rgba(191,95,255,.2)">
+      <div style="font-size:20px;margin-bottom:6px">🧺 SATURDAY — RESET DAY</div>
+      <div style="font-size:13px;color:var(--muted2);line-height:1.6">Morning workout + routine<br>📋 Laundry 9:00–11:00 AM<br>📚 Study 11:30–2:00 PM<br>😴 Afternoon rest · 🎮 Evening hobbies</div>
+    </div>`;
+  } else if(dow===0){
+    html+=`<div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,rgba(0,240,255,.06),rgba(0,144,255,.04));border-color:rgba(0,240,255,.2)">
+      <div style="font-size:20px;margin-bottom:6px">🧘 SUNDAY — RECOVERY DAY</div>
+      <div style="font-size:13px;color:var(--muted2);line-height:1.6">Wake 5:30 · Light stretch<br>🧘 Meditation 10–20 mins<br>📖 Relax + reading<br>📅 Weekly planning · Early wind-down</div>
+    </div>`;
+  }
+  Object.keys(DAILY_ROUTINE).forEach(phase=>{
+    const p=DAILY_ROUTINE[phase];
+    if(phase==='school'&&(dow===0||dow===6))return;
+    html+=`<div class="routine-phase">
+      <div class="rp-header">
+        <div class="rp-icon">${p.icon}</div>
+        <div class="rp-name">${p.label}</div>
+        <div class="rp-time">${p.time}</div>
+      </div>`;
+    p.items.forEach((item,i)=>{
+      const key=`${phase}_${i}`;
+      const done=G.routineDone[key];
+      html+=`<div class="routine-item${done?' ri-done':''}" onclick="toggleRoutine('${key}',${item.xp||20})">
+        <div class="ri-time">${item.time}</div>
+        <div class="ri-emoji">${item.emoji}</div>
+        <div class="ri-name">${item.name}</div>
+        ${done?'<div class="ri-check">✓</div>':''}
+      </div>`;
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  c.innerHTML=html;
+}
+function toggleRoutine(key,xp){
+  if(G.routineDone[key])return;
+  G.routineDone[key]=true;
+  gainXP(xp||20,null);gainCoins(5);
+  showToast(`✓ +${xp||20} XP`);
+  renderRoutine();save();
+}
+
+// ════════════════════════════════════════════════════
+//  ACHIEVEMENTS
+// ════════════════════════════════════════════════════
+let achFilter='all';
+function renderAchievements(){
+  const rarities=['common','uncommon','rare','epic','legendary','secret'];
+  const fr=document.getElementById('ach-filter-row');
+  if(fr&&!fr.innerHTML){
+    fr.innerHTML=['All',...rarities.map(r=>r.charAt(0).toUpperCase()+r.slice(1))].map((r,i)=>`
+      <div class="af-pill${i===0?' active':''}" onclick="achFilterClick('${i===0?'all':rarities[i-1]}',this)">${r}</div>`).join('');
+  }
+  const grid=document.getElementById('ach-grid');
+  if(!grid)return;
+  const filtered=achFilter==='all'?ALL_ACHIEVEMENTS:ALL_ACHIEVEMENTS.filter(a=>a.rarity===achFilter);
+  grid.innerHTML=filtered.map(a=>{
+    const unlocked=!!G.achievements[a.id];
+    return `<div class="ach-card c-${a.rarity}${unlocked?' unlocked':' locked'}">
+      <span class="ac-icon">${a.emoji}</span>
+      <div class="ac-name">${a.name}</div>
+      <div class="ac-rar rar-${a.rarity}">${a.rarity.toUpperCase()}</div>
+    </div>`;
+  }).join('');
+  const unlocked=Object.keys(G.achievements).length;
+  const ac=document.getElementById('ach-count'),at=document.getElementById('ach-total');
+  if(ac)ac.textContent=unlocked;if(at)at.textContent=ALL_ACHIEVEMENTS.length;
+}
+function achFilterClick(r,btn){
+  achFilter=r;
+  document.querySelectorAll('.af-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  renderAchievements();
+}
+function checkAchievements(){
+  const H=G.totalHabitsDone, W=G.totalWorkouts, S=G.totalStudy,
+        F=G.totalFocus, streak=G.streak, lv=G.level, coins=G.coins,
+        habits=G.habits, bossH=G.bossHistory, ownedSkills=Object.keys(G.skills||{}).length,
+        moodSet=G.mood>0, questsDone=G.questsDoneToday?.length||0,
+        routineDone=Object.keys(G.routineDone||{}).length,
+        mindful=habits.filter(h=>h.cat==='Mindfulness'&&h.done).length;
+
+  const checks=[
+    // COMMON
+    ['first_step',      H>=1],
+    ['morning_starter', habits.some(h=>h.time==='morning'&&h.done)],
+    ['night_starter',   habits.some(h=>h.time==='night'&&h.done)],
+    ['first_check',     H>=1],
+    ['getting_org',     streak>=3],
+    ['small_win',       G.totalXp>=1],
+    ['workout_start',   W>=1],
+    ['study_start',     S>=1],
+    ['hydration_start', habits.some(h=>h.cat==='Health'&&h.done)],
+    ['daily_routine',   habits.length>0&&habits.every(h=>h.done)],
+    ['habit_creator',   habits.length>=1],
+    ['movement',        W>=1],
+    ['focus_start',     F>=1],
+    ['sleep_disc',      habits.some(h=>h.time==='night'&&h.done)],
+    ['no_phone',        habits.some(h=>h.name.toLowerCase().includes('phone')&&h.done)],
+    ['coin_earner',     G.coins>=50||G.totalXp>=50],
+    ['first_quest',     questsDone>=1],
+    ['routine_touch',   routineDone>=1],
+    ['habit_3',         habits.filter(h=>h.done).length>=3],
+    ['early_riser',     habits.some(h=>h.time==='morning'&&h.done)],
+    ['mood_set',        moodSet],
+    ['habits_10',       H>=10],
+    ['habits_25',       H>=25],
+    ['level_2',         lv>=2],
+    ['streak_2',        streak>=2],
+    // UNCOMMON
+    ['streak_7',        streak>=7],
+    ['study_flow',      S>=5],
+    ['fitness_5',       W>=5],
+    ['hydration_7',     habits.filter(h=>h.cat==='Health').some(h=>h.streak>=7)],
+    ['habits_50',       H>=50],
+    ['weekly_fin',      streak>=7],
+    ['builder_10',      habits.length>=3],
+    ['prod_week',       streak>=7],
+    ['level_5',         lv>=5],
+    ['meditation_5',    habits.filter(h=>h.cat==='Mindfulness').reduce((a,h)=>a+h.streak,0)>=5],
+    ['healthy_5',       habits.filter(h=>h.cat==='Health'&&h.done).length>=1&&H>=5],
+    ['focus_5',         F>=5],
+    ['reading_5',       S>=5],
+    ['sleep_5',         habits.filter(h=>h.time==='night').some(h=>h.streak>=5)],
+    ['coins_200',       G.coins+G.totalXp>=200],
+    ['quests_10',       (G.questsDoneToday?.length||0)>=5||H>=20],
+    ['streak_5',        streak>=5],
+    ['boss_spawn',      !!G.boss||bossH.length>=1],
+    ['skill_1',         ownedSkills>=1],
+    ['habits_75',       H>=75],
+    ['level_3',         lv>=3],
+    ['level_4',         lv>=4],
+    ['focus_10',        F>=10],
+    ['habits_100',      H>=100],
+    ['routine_5',       routineDone>=5],
+    // RARE
+    ['streak_14',       streak>=14],
+    ['workout_15',      W>=15],
+    ['study_15',        S>=15],
+    ['habits_200',      H>=200],
+    ['perfect_week',    streak>=7&&habits.length>0],
+    ['level_10',        lv>=10],
+    ['streak_20',       streak>=20],
+    ['focus_15',        F>=15],
+    ['coins_500',       G.totalXp>=500],
+    ['hydration_20',    habits.filter(h=>h.cat==='Health').some(h=>h.streak>=20)],
+    ['active_20',       W>=20],
+    ['reading_20',      S>=20],
+    ['calm_15',         habits.filter(h=>h.cat==='Mindfulness').reduce((a,h)=>a+(h.streak||0),0)>=15],
+    ['streak_21',       streak>=21],
+    ['quests_25',       H>=60],
+    ['boss_hurt',       bossH.length>=1||!!G.boss],
+    ['skill_5',         ownedSkills>=5],
+    ['level_8',         lv>=8],
+    ['habits_300',      H>=300],
+    ['routine_stability',routineDone>=20],
+    // EPIC
+    ['streak_30',       streak>=30],
+    ['habits_500',      H>=500],
+    ['perfect_month',   streak>=30],
+    ['level_20',        lv>=20],
+    ['boss_first',      bossH.length>=1],
+    ['focus_30',        F>=30],
+    ['active_50',       W>=50],
+    ['hydration_30',    habits.filter(h=>h.cat==='Health').some(h=>h.streak>=30)],
+    ['reading_50',      S>=50],
+    ['calm_30',         habits.filter(h=>h.cat==='Mindfulness').reduce((a,h)=>a+(h.streak||0),0)>=30],
+    ['prod_30',         streak>=30],
+    ['level_15',        lv>=15],
+    ['coins_1000',      G.totalXp>=1000],
+    ['quests_50',       H>=150],
+    ['skill_10',        ownedSkills>=10],
+    // LEGENDARY
+    ['streak_60',       streak>=60],
+    ['habits_1000',     H>=1000],
+    ['level_50',        lv>=50],
+    ['unbreakable',     streak>=60],
+    ['life_ctrl',       G.stats.discipline>=80&&G.stats.focus>=80&&G.stats.consistency>=80],
+    ['boss_3',          bossH.length>=3],
+    ['focus_100',       F>=100],
+    ['habits_750',      H>=750],
+    ['level_30',        lv>=30],
+    ['streak_45',       streak>=45],
+    ['coins_2000',      G.totalXp>=2000],
+    ['skill_all',       ownedSkills>=16],
+    // SECRET
+    ['recovery',        streak>=1&&Object.keys(G.dailyLog||{}).length>1],
+    ['silent_grinder',  G.totalXp>=1000&&streak>=7],
+    ['comeback_king',   streak>=1&&Object.keys(G.dailyLog||{}).length>3],
+    ['ultimate_human',  lv>=50&&streak>=60],
+    ['phoenix',         H>=10&&streak>=1],
+    ['hidden_disc',     streak>=30&&habits.every(h=>h.streak>=30||!h.done)],
+    ['unbreakable_mind',G.totalXp>=500&&streak>=14],
+    ['ghost_grinder',   H>=5],
+    ['xp_millionaire',  G.totalXp>=5000],
+    ['triple_boss',     bossH.length>=3],
+  ];
+
+  let newUnlocks=[];
+  checks.forEach(([id,cond])=>{
+    if(cond&&!G.achievements[id]){G.achievements[id]=Date.now();newUnlocks.push(id);}
+  });
+  if(newUnlocks.length){
+    newUnlocks.forEach(id=>{
+      const a=ALL_ACHIEVEMENTS.find(x=>x.id===id);
+      if(a)setTimeout(()=>showToast(`🏆 ${a.rarity.toUpperCase()}: ${a.name}!`),600);
+    });
+    save();renderAchievements();
+  }
+}
+function checkAutoAch(){checkAchievements();}
+
+// ════════════════════════════════════════════════════
+//  SHOP + INVENTORY
+// ════════════════════════════════════════════════════
+// All items flat list (used in inventory)
+function allShopItems(){
+  return [...SHOP_DATA.themes,...SHOP_DATA.boosters,...SHOP_DATA.avatar];
+}
+
+// activeItems: set of item ids currently activated
+if(!G.activeItems) G.activeItems={};
+
+let shopTab='themes';
+function renderShop(){
+  const sv=document.getElementById('shop-coins-val');
+  if(sv)sv.textContent=G.coins;
+  const tabs=document.getElementById('shop-tabs');
+  // Always rebuild tabs so inventory tab appears
+  tabs.innerHTML=['themes','boosters','avatar','inventory'].map(t=>{
+    const label={themes:'🎨 Themes',boosters:'⚡ Boosters',avatar:'🧍 Avatar',inventory:'🎒 Inventory'}[t];
+    return `<div class="stab${t===shopTab?' active':''}" onclick="switchShopTab('${t}',this)">${label}</div>`;
+  }).join('');
+  renderShopItems();
+}
+function switchShopTab(t,btn){
+  shopTab=t;
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShopItems();
+}
+function renderShopItems(){
+  const c=document.getElementById('shop-items');
+  if(!c)return;
+  if(shopTab==='inventory'){renderInventory(c);return;}
+  const items=SHOP_DATA[shopTab]||[];
+  if(!items.length){c.innerHTML='<div class="no-data"><div class="nd-icon">📦</div>Nothing here yet.</div>';return;}
+  c.innerHTML=items.map(item=>{
+    const owned=G.ownedItems.includes(item.id);
+    return `<div class="shop-item-card">
+      <div class="sic-icon">${item.icon}</div>
+      <div class="sic-info">
+        <div class="sic-name">${item.name}</div>
+        <div class="sic-desc">${item.desc}</div>
+      </div>
+      <div class="sic-cost">
+        <div class="sic-price">${owned?'':'🪙 '+item.cost}</div>
+        ${owned
+          ?`<div class="sic-owned">✓ Owned</div>`
+          :`<button class="btn-buy" ${G.coins<item.cost?'disabled':''} onclick="buyItem('${item.id}',${item.cost},'${item.type}')">Buy</button>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── INVENTORY ──────────────────────────────────────
+function renderInventory(container){
+  const owned=G.ownedItems;
+  if(!owned.length){
+    container.innerHTML=`<div class="inv-empty"><div class="nd-icon">🎒</div><div style="font-size:15px;font-weight:600;margin-bottom:8px">Inventory Empty</div><div style="font-size:13px;color:var(--muted2)">Buy items from the shop — they appear here so you can activate or deactivate them anytime.</div></div>`;
+    return;
+  }
+  // Group owned items by type
+  const categories={theme:[],booster:[],avatar:[]};
+  const catLabel={theme:'🎨 Themes',booster:'⚡ Boosters',avatar:'🧍 Avatar Items'};
+  allShopItems().forEach(item=>{
+    if(owned.includes(item.id)) categories[item.type].push(item);
+  });
+  let html='';
+  Object.keys(categories).forEach(cat=>{
+    if(!categories[cat].length)return;
+    html+=`<div class="inv-category-lbl">${catLabel[cat]}</div>`;
+    categories[cat].forEach(item=>{
+      const isActive=!!G.activeItems[item.id];
+      html+=`<div class="inv-item ${isActive?'inv-active':'inv-inactive'}">
+        <div class="inv-icon">${item.icon}</div>
+        <div class="inv-info">
+          <div class="inv-name">${item.name}<span class="inv-type-badge">${cat}</span></div>
+          <div class="inv-desc">${item.desc}</div>
+          <span class="inv-status ${isActive?'active-badge':'inactive-badge'}">${isActive?'✓ Active':'○ Inactive'}</span>
+        </div>
+        ${isActive
+          ?`<button class="inv-toggle deactivate" onclick="deactivateItem('${item.id}')">Deactivate</button>`
+          :`<button class="inv-toggle activate" onclick="activateItem('${item.id}','${item.type}')">Activate</button>`
+        }
+      </div>`;
+    });
+  });
+  container.innerHTML=html;
+}
+
+function activateItem(id,type){
+  // For themes & avatar: deactivate others of same type first
+  if(type==='theme'||type==='avatar'){
+    allShopItems().filter(i=>i.type===type).forEach(i=>{ delete G.activeItems[i.id]; });
+  }
+  G.activeItems[id]=true;
+  applyShopItem(id);
+  save();
+  renderShopItems();
+  showToast(`✅ ${getItemById(id)?.name||'Item'} activated!`);
+}
+function deactivateItem(id){
+  const item=getItemById(id);
+  if(!item){return;}
+  delete G.activeItems[id];
+  // Revert effect
+  if(item.type==='theme'){applyTheme('default');}
+  else if(item.id==='streak_shield'){G.streakShield=false;}
+  else if(item.id==='xp2x'){G.xpMultiplier=1;}
+  else if(item.id==='coin2x'){G.coinMultiplier=1;}
+  else if(item.type==='avatar'){G.auraLevel=0;}
+  save();
+  renderShopItems();
+  showToast(`🔕 ${item.name} deactivated.`);
+}
+function getItemById(id){return allShopItems().find(i=>i.id===id)||null;}
+
+function buyItem(id,cost,type){
+  if(G.coins<cost){showToast('Not enough coins! Keep grinding 💪');return;}
+  if(G.ownedItems.includes(id)){showToast('Already owned — check your Inventory!');return;}
+  G.coins-=cost;
+  G.ownedItems.push(id);
+  document.getElementById('tb-coins-val').textContent=G.coins;
+  showToast(`✅ Purchased! Go to 🎒 Inventory to activate it.`);
+  save();
+  renderShopItems();
+}
+function applyShopItem(id){
+  if(id==='neon')applyTheme('neon');
+  else if(id==='cyber')applyTheme('cyber');
+  else if(id==='calm')applyTheme('calm');
+  else if(id==='xp2x'){G.xpMultiplier=2;setTimeout(()=>{G.xpMultiplier=1;if(G.activeItems['xp2x'])delete G.activeItems['xp2x'];save();renderShopItems();},3600000);showToast('⚡ XP ×2 active for 1 hour!');}
+  else if(id==='coin2x'){G.coinMultiplier=2;setTimeout(()=>{G.coinMultiplier=1;if(G.activeItems['coin2x'])delete G.activeItems['coin2x'];save();renderShopItems();},3600000);showToast('🪙 Coins ×2 active for 1 hour!');}
+  else if(id==='streak_shield'){G.streakShield=true;showToast('🛡️ Streak Shield active!');}
+  else if(id==='avatar_aura1'){G.auraLevel=1;showToast('✨ Cyan Aura equipped!');}
+  else if(id==='avatar_aura2'){G.auraLevel=2;showToast('💫 Purple Aura equipped!');}
+  else if(id==='avatar_aura3'){G.auraLevel=3;showToast('🌟 Gold Aura equipped!');}
+}
+function applyTheme(t){
+  document.body.className=t==='default'?'':'theme-'+t;
+  G.activeTheme=t;save();
+  if(t!=='default')showToast(`🎨 ${t.charAt(0).toUpperCase()+t.slice(1)} theme applied!`);
+}
+// Re-apply active items on load
+function reapplyActiveItems(){
+  Object.keys(G.activeItems||{}).forEach(id=>applyShopItem(id));
+}
+
+// ════════════════════════════════════════════════════
+//  SOCIAL
+// ════════════════════════════════════════════════════
+function renderSocial(){
+  const c=document.getElementById('social-content');
+  if(!c)return;
+  const fakeLeaderboard=[
+    {rank:1,avatar:'🥇',name:G.name,class:G.class,xp:G.totalXp},
+    {rank:2,avatar:'🏆',name:'Alex_Grind',class:'Hustler',xp:Math.max(0,G.totalXp-200)+1800},
+    {rank:3,avatar:'⚡',name:'StudyKing',class:'Scholar',xp:Math.max(0,G.totalXp-400)+1200},
+    {rank:4,avatar:'💪',name:'IronMike',class:'Warrior',xp:800},
+    {rank:5,avatar:'🧠',name:'MindMaster',class:'Scholar',xp:600},
+  ].sort((a,b)=>b.xp-a.xp).map((p,i)=>({...p,rank:i+1}));
+  const wkProg=Math.min(100,Math.round(G.totalHabitsDone/10*100));
+  c.innerHTML=`<div class="content fade-in">
+    <div class="weekly-challenge">
+      <div class="wc-title">🌍 WEEKLY CHALLENGE</div>
+      <div class="wc-desc">Complete 10 habits this week to earn 300 bonus coins and exclusive badge!</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);margin-bottom:6px">
+        <span>Progress</span><span style="font-family:'Share Tech Mono',monospace;color:var(--purple)">${Math.min(G.totalHabitsDone,10)}/10</span>
+      </div>
+      <div class="wc-prog"><div class="wc-fill" style="width:${wkProg}%"></div></div>
+    </div>
+    <div class="section-hd"><div class="section-t">🏆 LEADERBOARD</div></div>
+    ${fakeLeaderboard.map(p=>`
+      <div class="leaderboard-row">
+        <div class="lb-rank r${p.rank}">${p.rank<=3?['🥇','🥈','🥉'][p.rank-1]:p.rank}</div>
+        <div class="lb-avatar">${p.avatar}</div>
+        <div class="lb-info">
+          <div class="lb-name">${p.name}${p.name===G.name?' (You)':''}</div>
+          <div class="lb-class">${p.class}</div>
+        </div>
+        <div class="lb-xp">${p.xp} XP</div>
+      </div>`).join('')}
+    <div class="card" style="margin-top:14px">
+      <div class="section-hd"><div class="section-t">📤 YOUR PROFILE CARD</div></div>
+      <div style="background:linear-gradient(135deg,rgba(0,240,255,.08),rgba(191,95,255,.06));border:1px solid var(--border2);border-radius:12px;padding:18px;text-align:center">
+        <div style="font-size:40px;margin-bottom:8px">${{warrior:'🛡️',scholar:'📚',hustler:'💰'}[G.class]}</div>
+        <div style="font-family:'Exo 2',sans-serif;font-size:18px;font-weight:800">${G.name}</div>
+        <div style="font-size:13px;color:var(--muted2);margin:4px 0">${LEVEL_TITLES[Math.min(G.level-1,LEVEL_TITLES.length-1)]} · Lv${G.level}</div>
+        <div style="display:flex;justify-content:center;gap:20px;margin-top:12px">
+          <div><div style="font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--gold)">${G.totalXp}</div><div style="font-size:10px;color:var(--muted)">XP</div></div>
+          <div><div style="font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--orange)">${G.streak}</div><div style="font-size:10px;color:var(--muted)">STREAK</div></div>
+          <div><div style="font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--green)">${G.totalHabitsDone}</div><div style="font-size:10px;color:var(--muted)">HABITS</div></div>
+        </div>
+      </div>
+      <button class="boss-atk-btn" style="margin-top:12px;background:linear-gradient(135deg,var(--purple),var(--accent2));border:none" onclick="showToast('📤 Profile card copied to clipboard!')">Share Progress Card</button>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════
+//  TIMELINE
+// ════════════════════════════════════════════════════
+function renderTimeline(){
+  const c=document.getElementById('timeline-content');
+  if(!c)return;
+  const milestones=[
+    {icon:'🌅',title:'Journey Began',desc:`Started as a ${G.class}`,date:G.lastDay||todayStr(),unlocked:true},
+    {icon:'🔥',title:'7-Day Streak',desc:'7 consecutive days of discipline',date:'',unlocked:G.streak>=7},
+    {icon:'📊',title:'50 Habits Completed',desc:'Half a century of daily wins',date:'',unlocked:G.totalHabitsDone>=50},
+    {icon:'⬆️',title:'Level 5 Reached',desc:'Crossed into Adept territory',date:'',unlocked:G.level>=5},
+    {icon:'💎',title:'30-Day Streak',desc:'One full month of consistency',date:'',unlocked:G.streak>=30},
+    {icon:'⚔️',title:'First Boss Defeated',desc:'Overcame a life obstacle',date:'',unlocked:G.bossHistory.length>=1},
+    {icon:'👑',title:'Level 10 Reached',desc:'Expert status unlocked',date:'',unlocked:G.level>=10},
+    {icon:'🌌',title:'100-Day Streak',desc:'Ultimate discipline achievement',date:'',unlocked:G.streak>=100},
+  ];
+  const achieved=milestones.filter(m=>m.unlocked);
+  const upcoming=milestones.filter(m=>!m.unlocked);
+  c.innerHTML=`<div class="content fade-in">
+    <div class="card" style="margin-bottom:14px">
+      <div class="section-hd"><div class="section-t">📈 YOUR JOURNEY</div></div>
+      <div style="display:flex;gap:16px;text-align:center">
+        <div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:24px;color:var(--gold)">${G.streak}</div><div style="font-size:11px;color:var(--muted)">Current Streak</div></div>
+        <div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:24px;color:var(--green)">${achieved.length}</div><div style="font-size:11px;color:var(--muted)">Milestones</div></div>
+        <div style="flex:1"><div style="font-family:'Share Tech Mono',monospace;font-size:24px;color:var(--accent)">${G.level}</div><div style="font-size:11px;color:var(--muted)">Level</div></div>
+      </div>
+    </div>
+    <div class="section-hd"><div class="section-t">✅ ACHIEVED</div></div>
+    ${achieved.length?achieved.map(m=>`
+      <div class="timeline-item">
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-date">${m.date||'Completed'}</div>
+          <div class="tl-title">${m.icon} ${m.title}</div>
+          <div class="tl-desc">${m.desc}</div>
+        </div>
+      </div>`).join(''):'<div class="no-data" style="padding:20px"><div class="nd-icon">🌱</div>Start completing habits to build your timeline!</div>'}
+    ${upcoming.length?`<div class="section-hd" style="margin-top:10px"><div class="section-t">🔒 UPCOMING</div></div>
+    ${upcoming.map(m=>`
+      <div class="timeline-item" style="opacity:.4">
+        <div class="tl-line"><div class="tl-dot" style="background:var(--muted)"></div><div class="tl-connector"></div></div>
+        <div class="tl-content">
+          <div class="tl-date">Locked</div>
+          <div class="tl-title">${m.icon} ${m.title}</div>
+          <div class="tl-desc">${m.desc}</div>
+        </div>
+      </div>`).join('')}`:''}
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════
+//  XP / COINS / LEVEL UP
+// ════════════════════════════════════════════════════
+function gainXP(amount,evt){
+  G.xp+=amount;G.totalXp+=amount;
+  document.getElementById('tb-xp-val').textContent=G.xp;
+  if(evt)spawnPop('+'+amount+' XP',getEventPos(evt),'var(--accent)');
+  updateLevelDisplay();
+}
+function gainCoins(amount){
+  G.coins+=amount;
+  document.getElementById('tb-coins-val').textContent=G.coins;
+}
+function getEventPos(evt){
+  if(evt&&evt.touches)return{x:evt.touches[0].clientX,y:evt.touches[0].clientY};
+  if(evt&&evt.clientX)return{x:evt.clientX,y:evt.clientY};
+  return{x:window.innerWidth/2,y:window.innerHeight/2};
+}
+function spawnPop(text,pos,color){
+  const el=document.createElement('div');
+  el.className='xp-pop';
+  el.textContent=text;
+  el.style.left=pos.x+'px';el.style.top=pos.y+'px';
+  el.style.color=color||'var(--accent)';
+  el.style.textShadow=`0 0 12px ${color||'var(--accent)'}`;
+  document.getElementById('pop-container').appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+function triggerLevelUp(lv){
+  G.skillPoints+=2;
+  document.getElementById('lus-level').textContent=`Level ${lv} ${LEVEL_TITLES[Math.min(lv-1,LEVEL_TITLES.length-1)]}`;
+  document.getElementById('level-up-splash').classList.add('show');
+  gainCoins(lv*20);
+  save();
+}
+function closeLevelUp(){document.getElementById('level-up-splash').classList.remove('show');}
+
+// ════════════════════════════════════════════════════
+//  NAV
+// ════════════════════════════════════════════════════
+function nav(screen,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+screen).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const renders={
+    dashboard:renderDashboard,
+    routine:renderRoutine,
+    boss:renderBossScreen,
+    skills:renderSkillTree,
+    analytics:renderAnalytics,
+    achievements:renderAchievements,
+    shop:renderShop,
+    social:renderSocial,
+    timeline:renderTimeline,
+  };
+  if(renders[screen])renders[screen]();
+}
+
+// ════════════════════════════════════════════════════
+//  UTILITIES
+// ════════════════════════════════════════════════════
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+let toastTimer;
+function showToast(msg,dur=2200){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+load();
+if(!G.activeItems)G.activeItems={};
+if(G.class&&G.name&&G.name!=='Player'){
+  document.getElementById('s-onboard').style.display='none';
+  document.getElementById('bot-nav').classList.add('visible');
+  checkDayReset();
+  if(G.activeTheme&&G.activeTheme!=='default')document.body.className='theme-'+G.activeTheme;
+  reapplyActiveItems();
+  renderDashboard();
+  nav('dashboard',document.querySelector('.nav-btn'));
+}
+// Focus init
+focusRemaining=focusMins*60;
+document.getElementById('focus-sessions').textContent=G.focusSessions;
+document.getElementById('focus-streak').textContent=G.focusStreak;
+document.getElementById('focus-xp-earned').textContent=G.focusXpTotal;
+</script>
+</body>
+</html>
